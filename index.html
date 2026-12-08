@@ -1,0 +1,3597 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Cây Thông Noel 3D Bằng Chữ & Gửi Thiệp Giáng Sinh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #0b1120;
+      --bg-card: #131c31;
+      --bg-input: #0d1425;
+      --border: #1e293b;
+      --border-light: #334155;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #f59e0b;
+      --primary-hover: #fbbf24;
+      --accent-red: #dc2626;
+      --accent-green: #10b981;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.5;
+      padding-bottom: 88px;
+      overflow-x: hidden;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Thanh tiêu đề tối giản */
+    header {
+      background: rgba(19, 28, 49, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .header-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .version-badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 99px;
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--primary);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand p {
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 20px auto 0;
+      padding: 0 16px;
+    }
+
+    /* Nút bấm chuẩn */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 15px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border-light);
+      background: var(--bg-input);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.1s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: #1e293b;
+      border-color: #475569;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #0b1120;
+      border: none;
+      font-weight: 700;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-red {
+      background: var(--accent-red);
+      color: #ffffff;
+      border: none;
+      font-weight: 700;
+    }
+
+    .btn-red:hover {
+      background: #ef4444;
+    }
+
+    .btn-sm {
+      padding: 7px 11px;
+      font-size: 12px;
+      border-radius: 9px;
+    }
+
+    .btn.active-toggle {
+      border-color: var(--primary);
+      background: rgba(245, 158, 11, 0.14);
+      color: #fde68a;
+    }
+
+    /* ===================================================================== */
+    /* PHẦN 1: XƯỞNG TẠO CÂY THÔNG (BỐ CỤC 2 CỘT CỐ ĐỊNH)                   */
+    /* ===================================================================== */
+    .creator-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 340px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 880px) {
+      .creator-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      .preview-column {
+        order: -1;
+        position: static !important;
+      }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      color: #e2e8f0;
+      margin-bottom: 8px;
+    }
+
+    .input-text, .textarea-text {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-light);
+      border-radius: 11px;
+      padding: 10px 13px;
+      color: var(--text-main);
+      font-size: 13.5px;
+      font-weight: 500;
+      outline: none;
+      transition: border-color 0.18s;
+    }
+
+    .textarea-text {
+      min-height: 84px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .input-text:focus, .textarea-text:focus {
+      border-color: var(--primary);
+    }
+
+    .quick-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+      align-items: center;
+    }
+
+    .pill {
+      background: var(--bg-input);
+      border: 1px solid var(--border-light);
+      color: var(--text-muted);
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .pill:hover {
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .option-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .option-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .opt-card {
+      position: relative;
+      background: var(--bg-input);
+      border: 1px solid var(--border-light);
+      border-radius: 11px;
+      padding: 10px 11px;
+      text-align: left;
+      cursor: pointer;
+      color: var(--text-main);
+      transition: border-color 0.15s, background-color 0.15s;
+      overflow: hidden;
+    }
+
+    .opt-card.active {
+      border-color: var(--primary);
+      background: rgba(245, 158, 11, 0.12);
+    }
+
+    .opt-title {
+      font-size: 13px;
+      font-weight: 600;
+      display: block;
+    }
+
+    .opt-desc {
+      font-size: 11px;
+      color: var(--text-muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .file-overlay-input {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+      z-index: 5;
+      font-size: 16px;
+    }
+
+    /* Bộ chọn màu phát sáng + Custom Color Picker */
+    .color-row {
+      display: flex;
+      gap: 9px;
+      align-items: center;
+      padding-top: 2px;
+      flex-wrap: wrap;
+    }
+
+    .color-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .color-dot.active {
+      border-color: #ffffff;
+      transform: scale(1.14);
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.45);
+    }
+
+    .custom-color-wrap {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: conic-gradient(#ef4444, #f59e0b, #10b981, #3b82f6, #8b5cf6, #ec4899, #ef4444);
+      border: 2px solid transparent;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.15s;
+      flex-shrink: 0;
+    }
+
+    .custom-color-wrap.active {
+      border-color: #ffffff;
+      transform: scale(1.14);
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.45);
+    }
+
+    .custom-color-wrap input[type="color"] {
+      position: absolute;
+      inset: -6px;
+      width: 44px;
+      height: 44px;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Thẻ cài đặt nhạc nền & hàng input */
+    .music-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .music-input-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    .music-input-row .input-text {
+      padding: 8px 10px;
+      font-size: 12.5px;
+    }
+
+    .music-status-msg {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .music-status-msg.warn {
+      color: #fca5a5;
+      background: rgba(220, 38, 38, 0.12);
+      border: 1px solid rgba(220, 38, 38, 0.3);
+      padding: 8px 10px;
+      border-radius: 8px;
+    }
+
+    /* ===================================================================== */
+    /* CỘT XEM TRƯỚC 3D (DỌC, KHÔNG LỆCH NGANG)                              */
+    /* ===================================================================== */
+    .preview-column {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      position: sticky;
+      top: 76px;
+      width: 100%;
+    }
+
+    .story-stage {
+      position: relative;
+      width: 310px;
+      max-width: 100%;
+      aspect-ratio: 9 / 16;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1.5px solid var(--border-light);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65);
+      background: #0d1322;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: pan-y;
+      cursor: grab;
+    }
+
+    .story-stage:active {
+      cursor: grabbing;
+    }
+
+    /* 5 lớp sân khấu: Gradient -> <img> -> Lớp phủ tối -> Canvas 3D -> Badge */
+    #storyBgFallback {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(180deg, #111625 0%, #26211e 62%, #3f342a 100%);
+    }
+
+    #storyBgImg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 2;
+      pointer-events: none;
+      display: block;
+    }
+
+    #storyOverlayDim {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      background: rgba(0, 0, 0, 0.2);
+    }
+
+    #treeCanvas {
+      position: relative;
+      z-index: 4;
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: pan-y;
+      background: transparent;
+    }
+
+    .bg-loading-badge {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(11, 17, 32, 0.88);
+      border: 1px solid rgba(245, 158, 11, 0.48);
+      color: #fde68a;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 99px;
+      pointer-events: none;
+      z-index: 10;
+      white-space: nowrap;
+      backdrop-filter: blur(6px);
+    }
+
+    .stage-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 310px;
+      max-width: 100%;
+    }
+
+    .stage-controls .btn {
+      flex: 1;
+      padding: 8px 10px;
+      font-size: 12px;
+    }
+
+    /* ===================================================================== */
+    /* PHẦN 2: TRANG CÂY THÔNG CHIA SẺ & GỬI THIỆP                           */
+    /* ===================================================================== */
+    .shared-layout {
+      max-width: 540px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .shared-header-card {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      text-align: center;
+    }
+
+    .shared-header-card h2 {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .owner-greeting {
+      margin-top: 10px;
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      color: #fde68a;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13.5px;
+    }
+
+    .shared-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .wish-count-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(16, 185, 129, 0.12);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 5px 12px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* Hộp nhắc lưu mật khẩu ngay sau khi tạo cây */
+    .pass-reminder-box {
+      width: 100%;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.42);
+      border-radius: 12px;
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .pass-code-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #fde68a;
+      background: rgba(11, 17, 32, 0.72);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    /* Thanh trạng thái quyền riêng tư (Chủ cây / Khách / Xem thử) */
+    .privacy-bar {
+      width: 100%;
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+
+    .privacy-bar.owner {
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      color: #a7f3d0;
+    }
+
+    .privacy-bar.guest-preview {
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #fde68a;
+    }
+
+    .privacy-bar.visitor {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      color: var(--text-muted);
+    }
+
+    .privacy-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .privacy-bar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .shared-music-bar {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .inline-wish-box {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+
+    .ornament-picker {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    @media (min-width: 440px) {
+      .ornament-picker {
+        grid-template-columns: repeat(6, 1fr);
+      }
+    }
+
+    .orn-btn {
+      background: var(--bg-input);
+      border: 1px solid var(--border-light);
+      border-radius: 11px;
+      padding: 8px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      color: var(--text-main);
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+
+    .orn-btn.active {
+      border-color: var(--primary);
+      background: rgba(245, 158, 11, 0.14);
+    }
+
+    .orn-btn small {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .orn-btn.active small {
+      color: #fde68a;
+    }
+
+    .wishes-list-card {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+
+    .wishes-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .wish-item-row {
+      background: var(--bg-input);
+      border: 1px solid var(--border-light);
+      border-radius: 11px;
+      padding: 11px 13px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.15s;
+    }
+
+    .wish-item-row:hover {
+      border-color: var(--primary);
+    }
+
+    .mine-badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 99px;
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--primary);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      flex-shrink: 0;
+    }
+
+    .xmas-lock-badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 99px;
+      background: rgba(245, 158, 11, 0.18);
+      color: #fde68a;
+      border: 1px solid rgba(245, 158, 11, 0.48);
+      flex-shrink: 0;
+    }
+
+    .locked-preview-line {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .countdown-box {
+      margin-top: 12px;
+      background: rgba(180, 83, 9, 0.12);
+      border: 1px solid rgba(217, 119, 6, 0.38);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #92400e;
+    }
+
+    /* ===================================================================== */
+    /* YOUTUBE MINI-PLAYER DOCK & FLOATING AUTOPLAY UNLOCK PILL              */
+    /* ===================================================================== */
+    .yt-dock-collapsed {
+      position: fixed;
+      bottom: 8px;
+      right: 8px;
+      width: 200px;
+      height: 112px;
+      opacity: 0.01;
+      pointer-events: none;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .yt-dock-expanded {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      width: 244px;
+      background: #131c31;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 10px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.75);
+      opacity: 1;
+      pointer-events: auto;
+      z-index: 60;
+    }
+
+    .yt-dock-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+
+    .yt-dock-collapsed .yt-dock-header {
+      display: none;
+    }
+
+    #ytPlayerFrameBox {
+      width: 220px;
+      height: 124px;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #000000;
+    }
+
+    .yt-dock-collapsed #ytPlayerFrameBox {
+      width: 200px;
+      height: 112px;
+    }
+
+    .autoplay-pill {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(19, 28, 49, 0.96);
+      border: 1px solid rgba(245, 158, 11, 0.55);
+      color: #fde68a;
+      padding: 10px 18px;
+      border-radius: 99px;
+      font-size: 12.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
+      cursor: pointer;
+      z-index: 55;
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Modal mở đọc thiệp & Modal đăng nhập chủ cây */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.82);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 70;
+    }
+
+    .modal-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 400px;
+      padding: 20px;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.7);
+    }
+
+    .greeting-paper {
+      background: linear-gradient(135deg, #fffbeb, #fef3c7);
+      color: #111827;
+      border-radius: 13px;
+      padding: 18px 16px;
+      margin: 12px 0 16px;
+      border: 1.5px dashed #d97706;
+      text-align: center;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 66px;
+      left: 50%;
+      transform: translateX(-50%) translateY(18px);
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      padding: 9px 16px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 90;
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Thanh tiêu đề tối giản -->
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 5 10 9 10 4 16 9 16 9 21 15 21 15 16 20 16 15 10 19 10 12 2"></polygon>
+          </svg>
+        </div>
+        <div style="min-width: 0;">
+          <h1 id="headerTitle">Cây Thông Noel 3D Bằng Chữ <span class="version-badge">v2.8</span></h1>
+          <p id="headerSubtitle">Tạo cây thông 3D từ tên của bạn và nhận thiệp Giáng Sinh</p>
+        </div>
+      </div>
+      <div style="display: flex; gap: 8px; flex-shrink: 0;">
+        <button id="btnCreateOwnTop" class="btn btn-sm btn-primary hidden" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          Tạo cây mới
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ========================================================= -->
+    <!-- PHẦN 1: XƯỞNG TẠO CÂY THÔNG                               -->
+    <!-- ========================================================= -->
+    <section id="creatorView" class="creator-grid">
+      <div class="card">
+        <!-- Tên hiển thị -->
+        <div class="form-group">
+          <div class="form-label">
+            <span>Tên hiển thị trên cây</span>
+            <button id="btnClearName" type="button" style="background:none;border:none;color:var(--primary);font-size:12px;cursor:pointer;font-weight:600;">Xóa</button>
+          </div>
+          <input id="nameInput" class="input-text" type="text" maxlength="32" value="Hoang Minh Nhat" placeholder="Nhập tên của bạn..." />
+          <div class="quick-pills">
+            <span style="font-size: 12px; color: var(--text-muted);">Gợi ý:</span>
+            <button type="button" class="pill" data-name="Hoang Minh Nhat">Hoang Minh Nhat</button>
+            <button type="button" class="pill" data-name="Hoang Minh Nguyet">Hoang Minh Nguyet</button>
+            <button type="button" class="pill" data-name="Ho Quang Minh">Ho Quang Minh</button>
+            <button type="button" class="pill" data-name="Truong Thanh Son">Truong Thanh Son</button>
+            <button type="button" class="pill" data-name="dangius1tg">dangius1tg</button>
+          </div>
+        </div>
+
+        <!-- Lời nhắn mời bạn bè -->
+        <div class="form-group">
+          <div class="form-label">
+            <span>Lời nhắn mời bạn bè</span>
+          </div>
+          <input id="greetingInput" class="input-text" type="text" maxlength="140" value="Gửi một lời chúc Giáng Sinh lên cây thông của mình nhé." placeholder="Nhập lời nhắn hiển thị đầu trang..." />
+        </div>
+
+        <!-- Kiểu hiển thị cây thông -->
+        <div class="form-group">
+          <div class="form-label"><span>Kiểu hiển thị</span></div>
+          <div class="option-grid-3" id="modeOptions">
+            <button type="button" class="opt-card active" data-mode="spiral">
+              <span class="opt-title">3D Xoắn Ốc</span>
+              <span class="opt-desc">Hình nón xoay 360°</span>
+            </button>
+            <button type="button" class="opt-card" data-mode="tiers">
+              <span class="opt-title">3D Đa Tầng</span>
+              <span class="opt-desc">4 mặt đối xứng</span>
+            </button>
+            <button type="button" class="opt-card" data-mode="flat">
+              <span class="opt-title">2D Chuẩn</span>
+              <span class="opt-desc">Xếp tầng cổ điển</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Màu chữ phát sáng (4 màu + Tự chọn) & Cỡ chữ -->
+        <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+          <div>
+            <div class="form-label"><span>Màu chữ phát sáng</span></div>
+            <div class="color-row" id="colorOptions">
+              <button type="button" class="color-dot active" data-hex="#fbbf24" style="background: radial-gradient(circle, #fde047, #d97706);" title="Vàng ấm"></button>
+              <button type="button" class="color-dot" data-hex="#38bdf8" style="background: radial-gradient(circle, #7dd3fc, #0284c7);" title="Xanh băng"></button>
+              <button type="button" class="color-dot" data-hex="#34d399" style="background: radial-gradient(circle, #6ee7b7, #059669);" title="Xanh ngọc"></button>
+              <button type="button" class="color-dot" data-hex="#f472b6" style="background: radial-gradient(circle, #f9a8d4, #db2777);" title="Hồng đào"></button>
+              <label class="custom-color-wrap" id="customColorWrap" title="Tự chọn màu bất kỳ">
+                <input id="customColorInput" type="color" value="#fbbf24" aria-label="Tự chọn màu bất kỳ" />
+              </label>
+            </div>
+          </div>
+          <div>
+            <div class="form-label">
+              <span>Cỡ chữ</span>
+              <span id="fontSizeLabel" style="color: var(--primary);">15px</span>
+            </div>
+            <input id="fontSizeSlider" type="range" min="11" max="22" value="15" />
+          </div>
+        </div>
+
+        <!-- Hình nền & Độ tối lớp phủ -->
+        <div class="form-group">
+          <div class="form-label">
+            <span>Hình nền</span>
+            <button id="btnRemoveUpload" type="button" class="hidden" style="background:none;border:none;color:#f87171;font-size:12px;cursor:pointer;font-weight:600;">Xóa ảnh tải lên</button>
+          </div>
+          <div class="option-grid-2" id="bgOptions">
+            <button type="button" class="opt-card active" data-bg="park">
+              <span class="opt-title">Đêm đèn vàng</span>
+              <span class="opt-desc">Ánh sáng ấm áp</span>
+            </button>
+            <button type="button" class="opt-card" data-bg="night">
+              <span class="opt-title">Đêm sao xanh</span>
+              <span class="opt-desc">Bầu trời tĩnh lặng</span>
+            </button>
+            <button type="button" class="opt-card" data-bg="emerald">
+              <span class="opt-title">Xanh thông trầm</span>
+              <span class="opt-desc">Tông màu lễ hội</span>
+            </button>
+            <div class="opt-card" id="uploadCardBox">
+              <span class="opt-title" id="uploadTitle">Tải ảnh từ máy</span>
+              <span class="opt-desc" id="uploadDesc">Chọn ảnh từ thiết bị</span>
+              <input id="bgUploadInput" class="file-overlay-input" type="file" accept="image/*" aria-label="Tải ảnh từ máy" />
+            </div>
+          </div>
+
+          <div style="margin-top: 12px;">
+            <div class="form-label" style="margin-bottom: 4px;">
+              <span style="font-size: 12px; color: var(--text-muted);">Độ tối lớp phủ</span>
+              <span id="dimLabel" style="font-size: 12px; color: var(--primary);">20%</span>
+            </div>
+            <input id="dimSlider" type="range" min="0" max="80" value="20" />
+          </div>
+        </div>
+
+        <!-- Nhạc nền (YouTube / MP3) -->
+        <div class="form-group">
+          <div class="form-label">
+            <span>Nhạc nền (YouTube / MP3)</span>
+            <span id="musicSourceBadge" style="font-size: 11px; color: var(--primary);">YouTube: Chẳng Giống Giáng Sinh</span>
+          </div>
+          <div class="music-card">
+            <div class="music-input-row">
+              <input id="ytUrlInput" class="input-text" type="text" value="https://www.youtube.com/watch?v=7Bh8FOTNWAE" placeholder="Dán link YouTube bất kỳ..." />
+              <button id="btnApplyYt" type="button" class="btn btn-sm btn-primary">Đổi nhạc</button>
+              <button id="btnResetYt" type="button" class="btn btn-sm">Mặc định</button>
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+              <button id="btnMusicToggleCreator" type="button" class="btn btn-sm active-toggle">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+                <span class="music-toggle-label">Đang bật nhạc</span>
+              </button>
+              <button id="btnToggleYtDockCreator" type="button" class="btn btn-sm">Mở khung YouTube</button>
+              <div style="position: relative; display: inline-flex;">
+                <button type="button" class="btn btn-sm">Chọn file MP3 từ máy</button>
+                <input id="mp3UploadInput" class="file-overlay-input" type="file" accept="audio/*" aria-label="Chọn file MP3 từ máy" />
+              </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <span style="font-size: 11.5px; color: var(--text-muted); white-space: nowrap;">Âm lượng</span>
+              <input id="volumeSliderCreator" type="range" min="0" max="100" value="80" />
+              <span id="volumeLabelCreator" style="font-size: 11.5px; color: var(--primary); min-width: 32px; text-align: right;">80%</span>
+            </div>
+            <div id="musicStatusMsg" class="music-status-msg">
+              Nhạc mặc định: Chẳng Giống Giáng Sinh (YouTube). Tự động phát khi bạn chạm vào trang.
+            </div>
+          </div>
+        </div>
+
+        <!-- Mật khẩu chủ cây (chỉ chủ cây đọc được thiệp) -->
+        <div class="form-group">
+          <div class="form-label">
+            <span>Mật khẩu chủ cây (để chỉ bạn đọc được thiệp)</span>
+          </div>
+          <div class="music-input-row">
+            <input id="ownerPassInput" class="input-text" type="text" minlength="2" maxlength="24" placeholder="Nhập mật khẩu (2-24 ký tự)..." />
+            <button id="btnGenOwnerPass" type="button" class="btn btn-sm">Tạo ngẫu nhiên</button>
+          </div>
+          <p style="font-size: 11.5px; color: var(--text-muted); margin-top: 6px; line-height: 1.45;">
+            Chỉ người tạo cây mới đọc được lời chúc. Người gửi có thể chọn cho bạn đọc ngay hoặc bắt bạn chờ đến 25/12.
+          </p>
+        </div>
+
+        <!-- Nút hành động chính -->
+        <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 22px;">
+          <button id="btnPublishTree" type="button" class="btn btn-primary" style="padding: 13px; font-size: 14.5px;">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+            <span id="btnPublishText">Tạo cây và lấy link chia sẻ</span>
+          </button>
+          <button id="btnDownloadCreatorPng" type="button" class="btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            Tải ảnh PNG (1080×1920)
+          </button>
+        </div>
+      </div>
+
+      <!-- Cột phải: Khung 9:16 ở trên, hàng 3 nút điều khiển ngay bên dưới -->
+      <div class="preview-column">
+        <div id="creatorPreviewMount" style="display: flex; justify-content: center; width: 100%;"></div>
+        <div id="stageControlsBar" class="stage-controls">
+          <button id="btnToggleSpin" type="button" class="btn btn-sm active-toggle">Tự xoay</button>
+          <button id="btnResetAngle" type="button" class="btn btn-sm">Đặt lại</button>
+          <button id="btnStageMusic" type="button" class="btn btn-sm active-toggle">Tắt nhạc</button>
+        </div>
+        <p style="font-size: 12px; color: var(--text-muted); text-align: center;">
+          Kéo ngang trên khung hình để xoay cây 360°
+        </p>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PHẦN 2: TRANG CÂY THÔNG CHIA SẺ & GỬI THIỆP               -->
+    <!-- ========================================================= -->
+    <section id="sharedView" class="shared-layout hidden">
+      <div class="shared-header-card">
+        <h2 id="sharedOwnerTitle">Cây thông Giáng Sinh của Hoang Minh Nhat</h2>
+        <div id="sharedGreetingText" class="owner-greeting">
+          Gửi một lời chúc Giáng Sinh lên cây thông của mình nhé.
+        </div>
+        <div class="shared-meta-bar">
+          <div id="wishCountBadge" class="wish-count-pill">Đã nhận 0 lời chúc</div>
+          <a href="#wishFormBox" class="btn btn-sm btn-red" style="text-decoration: none;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+            Viết lời chúc
+          </a>
+          <button id="btnRefreshWishes" type="button" class="btn btn-sm">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+            Làm mới
+          </button>
+        </div>
+      </div>
+
+      <!-- Hộp nhắc lưu mật khẩu ngay sau khi vừa tạo cây -->
+      <div id="passReminderBox" class="pass-reminder-box hidden">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+          <span style="font-size: 12.5px; font-weight: 700; color: #fde68a;">Lưu lại mật khẩu chủ cây của bạn</span>
+          <span id="passReminderCode" class="pass-code-pill">----</span>
+        </div>
+        <p style="font-size: 11.5px; color: #e2e8f0; line-height: 1.45;">
+          Dùng mật khẩu này để mở đọc lời chúc nếu bạn mở link cây trên điện thoại hoặc thiết bị khác.
+        </p>
+        <div style="display: flex; gap: 8px;">
+          <button id="btnCopyOwnerPass" type="button" class="btn btn-sm btn-primary">Sao chép mật khẩu</button>
+          <button id="btnHidePassReminder" type="button" class="btn btn-sm">Đã lưu, ẩn đi</button>
+        </div>
+      </div>
+
+      <!-- Thanh trạng thái quyền riêng tư -->
+      <div id="privacyBar" class="privacy-bar visitor"></div>
+
+      <!-- Thanh điều khiển nhạc gọn gàng ở Phần 2 -->
+      <div class="shared-music-bar">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <button id="btnMusicToggleShared" type="button" class="btn btn-sm active-toggle">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
+            <span class="music-toggle-label">Đang bật nhạc</span>
+          </button>
+          <button id="btnToggleYtDockShared" type="button" class="btn btn-sm">Mở khung YouTube</button>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px; flex: 1; min-width: 120px; max-width: 170px;">
+          <span style="font-size: 11px; color: var(--text-muted);">Âm lượng</span>
+          <input id="volumeSliderShared" type="range" min="0" max="100" value="80" />
+        </div>
+      </div>
+
+      <!-- Khung 3D cây thông + nút điều khiển -->
+      <div id="sharedPreviewMount" style="width: 100%; display: flex; justify-content: center;"></div>
+      <div id="sharedControlsMount" style="width: 100%; display: flex; justify-content: center;"></div>
+
+      <p style="font-size: 12px; color: var(--text-muted); text-align: center;">
+        Vuốt ngang để xoay cây • Chạm vào vật trang trí trên cây để xem thiệp
+      </p>
+
+      <!-- Khung gửi thiệp trực tiếp -->
+      <div id="wishFormBox" class="inline-wish-box">
+        <h3 style="font-size: 15.5px; font-weight: 700; color: #f8fafc; margin-bottom: 14px;">
+          Gửi lời chúc lên cây thông
+        </h3>
+        <form id="inlineWishForm">
+          <div class="form-group" style="margin-bottom: 14px;">
+            <label class="form-label" style="font-size: 12.5px;">Chọn vật trang trí</label>
+            <div class="ornament-picker" id="ornamentPicker"></div>
+          </div>
+          <div class="form-group" style="margin-bottom: 14px;">
+            <label class="form-label" style="font-size: 12.5px;">Tên của bạn</label>
+            <input id="senderNameInput" class="input-text" type="text" maxlength="28" required placeholder="Nhập tên hoặc biệt danh của bạn..." />
+          </div>
+          <div class="form-group" style="margin-bottom: 14px;">
+            <label class="form-label" style="font-size: 12.5px;">Nội dung lời chúc</label>
+            <textarea id="wishMessageInput" class="textarea-text" maxlength="320" required placeholder="Viết lời chúc Giáng Sinh của bạn..."></textarea>
+          </div>
+          <div class="form-group" style="margin-bottom: 16px;">
+            <label class="form-label" style="font-size: 12.5px;">Thời điểm chủ cây được mở thiệp</label>
+            <div class="option-grid-2" id="wishUnlockOptions">
+              <button type="button" class="opt-card active" data-unlock="now">
+                <span class="opt-title">Đọc ngay</span>
+                <span class="opt-desc">Chủ cây mở đọc được luôn</span>
+              </button>
+              <button type="button" class="opt-card" data-unlock="xmas25">
+                <span class="opt-title">Chờ đến 25/12</span>
+                <span class="opt-desc">Bắt chủ cây chờ tới Giáng Sinh</span>
+              </button>
+            </div>
+          </div>
+          <button id="btnSubmitWish" type="submit" class="btn btn-red" style="width: 100%; padding: 13px; font-size: 14.5px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+            Gửi lên cây thông
+          </button>
+        </form>
+      </div>
+
+      <!-- Danh sách lời chúc trên cây -->
+      <div class="wishes-list-card">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <span style="font-size: 14.5px; font-weight: 700;">Lời chúc đã nhận</span>
+          <span style="font-size: 11.5px; color: var(--text-muted);">Chạm vào thẻ để xem</span>
+        </div>
+        <div id="wishesListGrid" class="wishes-grid"></div>
+      </div>
+
+      <!-- Nút chia sẻ & tạo cây mới -->
+      <div style="width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+        <button id="btnCopyShareLink" type="button" class="btn btn-primary">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          Sao chép link mời bạn bè
+        </button>
+        <button id="btnCreateOwnBottom" type="button" class="btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          Tạo cây thông của riêng bạn
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Khung sân khấu 5 lớp dùng chung -->
+  <div id="stageHome" class="hidden">
+    <div class="story-stage" id="storyStage">
+      <div id="storyBgFallback"></div>
+      <img id="storyBgImg" class="hidden" alt="Hình nền cây thông" />
+      <div id="storyOverlayDim"></div>
+      <canvas id="treeCanvas"></canvas>
+      <div id="bgLoadingBadge" class="bg-loading-badge hidden">Đang tải ảnh nền...</div>
+    </div>
+  </div>
+
+  <!-- YouTube Mini-Player Dock (không bao giờ dùng display:none để giữ âm thanh hoạt động) -->
+  <div id="ytDock" class="yt-dock-collapsed">
+    <div class="yt-dock-header">
+      <span>Trình phát YouTube</span>
+      <button id="btnCloseYtDock" type="button" style="background:none;border:none;color:#94a3b8;font-size:18px;cursor:pointer;line-height:1;">&times;</button>
+    </div>
+    <div id="ytPlayerFrameBox">
+      <div id="ytPlayerMount"></div>
+    </div>
+  </div>
+
+  <!-- Audio fallback cho file MP3 cục bộ -->
+  <audio id="localAudioPlayer" loop playsinline></audio>
+
+  <!-- Thanh nổi nhắc chạm bật nhạc nền -->
+  <button id="autoplayUnlockPill" type="button" class="autoplay-pill">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
+    <span>Chạm bất kỳ đâu để bật nhạc nền: Chẳng Giống Giáng Sinh</span>
+  </button>
+
+  <!-- Cửa sổ đọc thiệp Giáng Sinh -->
+  <div id="readCardModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h3 style="font-size: 16px; font-weight: 700;">Thiệp Giáng Sinh</h3>
+        <button id="btnCloseModalTop" type="button" style="background:none;border:none;color:var(--text-muted);font-size:22px;cursor:pointer;line-height:1;">&times;</button>
+      </div>
+      <div class="greeting-paper">
+        <div id="modalCardSvg" style="width: 44px; height: 44px; margin: 0 auto 8px; display: flex; align-items: center; justify-content: center;"></div>
+        <div id="modalCardSender" style="font-size: 13.5px; font-weight: 700; color: #b45309;">Từ: Người bạn</div>
+        <div id="modalCardTime" style="font-size: 11px; color: #78350f; margin-bottom: 10px;"></div>
+        <div id="modalCardMessage" style="font-size: 14.5px; font-weight: 500; line-height: 1.6; white-space: pre-wrap; word-break: break-word;"></div>
+        <div id="modalCountdownBox" class="countdown-box hidden"></div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px;">
+        <button id="btnModalUnlockOwner" type="button" class="btn hidden" style="width: 100%; border-color: rgba(245, 158, 11, 0.45); color: #fde68a;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+          Tôi là chủ cây — Nhập mật khẩu để mở
+        </button>
+        <button id="btnCloseModalBottom" type="button" class="btn btn-primary" style="width: 100%;">Đóng thiệp</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cửa sổ nhập mật khẩu mở khóa Chủ cây -->
+  <div id="ownerLoginModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+        <h3 style="font-size: 16px; font-weight: 700;">Mở khóa chế độ Chủ cây</h3>
+        <button id="btnCloseOwnerLoginTop" type="button" style="background:none;border:none;color:var(--text-muted);font-size:22px;cursor:pointer;line-height:1;">&times;</button>
+      </div>
+      <p style="font-size: 12.5px; color: var(--text-muted); margin-bottom: 12px; line-height: 1.5;">
+        Nhập mật khẩu bạn đã đặt khi tạo cây thông này để đọc toàn bộ lời chúc từ bạn bè.
+      </p>
+      <form id="ownerLoginForm">
+        <input id="ownerLoginPassInput" class="input-text" type="password" maxlength="24" required placeholder="Nhập mật khẩu chủ cây..." autocomplete="off" />
+        <div id="ownerLoginError" class="hidden" style="color: #fca5a5; font-size: 12px; margin-top: 8px;">
+          Mật khẩu không đúng. Vui lòng thử lại.
+        </div>
+        <div style="display: flex; gap: 8px; margin-top: 14px;">
+          <button id="btnCancelOwnerLogin" type="button" class="btn" style="flex: 1;">Hủy</button>
+          <button type="submit" class="btn btn-primary" style="flex: 1;">Mở khóa</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Thông báo Toast -->
+  <div id="toast" class="toast">Đã sao chép!</div>
+
+  <script>
+    // =========================================================================
+    // 1. CẤU HÌNH MẶC ĐỊNH & 6 BIỂU TƯỢNG SVG VẬT TRANG TRÍ
+    // =========================================================================
+    const DEFAULT_YT_ID = '7Bh8FOTNWAE';
+
+    const LOCK_SVG_SM = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>`;
+    const UNLOCK_SVG_SM = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 9.9-1"></path></svg>`;
+
+    const ORNAMENT_ITEMS = [
+      {
+        id: 'bauble',
+        label: 'Quả châu',
+        color: '#ef4444',
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 32 32" fill="none">
+          <rect x="13" y="3" width="6" height="4" rx="1" fill="#FBBF24"/>
+          <path d="M16 1v2" stroke="#FDE68A" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="16" cy="18" r="11" fill="#DC2626" stroke="#FCA5A5" stroke-width="1.5"/>
+          <path d="M7 18c4-3 14-3 18 0" stroke="#FDE047" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="12" cy="13" r="2" fill="rgba(255,255,255,0.45)"/>
+        </svg>`
+      },
+      {
+        id: 'bell',
+        label: 'Chuông',
+        color: '#f59e0b',
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 32 32" fill="none">
+          <path d="M16 4c-5.5 0-9 4-9 10v5l-2.5 3h23L25 19v-5c0-6-3.5-10-9-10z" fill="#F59E0B" stroke="#FDE68A" stroke-width="1.5" stroke-linejoin="round"/>
+          <circle cx="16" cy="25" r="3" fill="#B45309"/>
+          <path d="M12 10c1-2 3-3 4-3" stroke="rgba(255,255,255,0.6)" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>`
+      },
+      {
+        id: 'star',
+        label: 'Ngôi sao',
+        color: '#facc15',
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 32 32" fill="none">
+          <polygon points="16,3 20,11.5 29.5,12.8 22.5,19.4 24.3,28.8 16,24.2 7.7,28.8 9.5,19.4 2.5,12.8 12,11.5" fill="#FACC15" stroke="#FEF9C3" stroke-width="1.5" stroke-linejoin="round"/>
+        </svg>`
+      },
+      {
+        id: 'gift',
+        label: 'Hộp quà',
+        color: '#e11d48',
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 32 32" fill="none">
+          <rect x="5" y="13" width="22" height="15" rx="2" fill="#EF4444" stroke="#FCA5A5" stroke-width="1.4"/>
+          <rect x="4" y="9" width="24" height="5" rx="1.5" fill="#DC2626" stroke="#FCA5A5" stroke-width="1.4"/>
+          <rect x="14.2" y="9" width="3.6" height="19" fill="#FBBF24"/>
+          <path d="M16 9c-2.5-4-6.5-4-6.5-1.5S13.5 9 16 9zm0 0c2.5-4 6.5-4 6.5-1.5S18.5 9 16 9z" stroke="#FDE047" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>`
+      },
+      {
+        id: 'snow',
+        label: 'Bông tuyết',
+        color: '#38bdf8',
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 32 32" fill="none">
+          <g stroke="#BAE6FD" stroke-width="2" stroke-linecap="round">
+            <line x1="16" y1="3" x2="16" y2="29"/>
+            <line x1="4.7" y1="9.5" x2="27.3" y2="22.5"/>
+            <line x1="27.3" y1="9.5" x2="4.7" y2="22.5"/>
+            <polyline points="13,6 16,9 19,6"/>
+            <polyline points="13,26 16,23 19,26"/>
+          </g>
+        </svg>`
+      },
+      {
+        id: 'card',
+        label: 'Thiệp',
+        color: '#fde68a',
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 32 32" fill="none">
+          <rect x="4" y="7" width="24" height="18" rx="3" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.6"/>
+          <polyline points="5,8 16,17 27,8" stroke="#D97706" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="16" cy="17" r="2.5" fill="#DC2626"/>
+        </svg>`
+      }
+    ];
+
+    // Bộ đệm ảnh SVG để vẽ trực tiếp lên Canvas 3D & xuất PNG
+    const ornamentImgCache = {};
+    ORNAMENT_ITEMS.forEach(item => {
+      const img = new Image();
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(item.svg);
+      ornamentImgCache[item.id] = img;
+    });
+
+    // Hàm vẽ vector dự phòng nếu ảnh SVG chưa kịp decode
+    function drawOrnamentVectorFallback(targetCtx, id, size) {
+      const r = size / 2;
+      targetCtx.save();
+      if (id === 'star') {
+        targetCtx.fillStyle = '#FACC15';
+        targetCtx.strokeStyle = '#FEF9C3';
+        targetCtx.lineWidth = Math.max(1, size * 0.05);
+        targetCtx.beginPath();
+        for (let i = 0; i < 10; i++) {
+          const rad = i % 2 === 0 ? r * 0.92 : r * 0.42;
+          const ang = (i * Math.PI) / 5 - Math.PI / 2;
+          const px = Math.cos(ang) * rad;
+          const py = Math.sin(ang) * rad;
+          if (i === 0) targetCtx.moveTo(px, py);
+          else targetCtx.lineTo(px, py);
+        }
+        targetCtx.closePath();
+        targetCtx.fill();
+        targetCtx.stroke();
+      } else if (id === 'bell') {
+        targetCtx.fillStyle = '#F59E0B';
+        targetCtx.strokeStyle = '#FDE68A';
+        targetCtx.lineWidth = Math.max(1, size * 0.05);
+        targetCtx.beginPath();
+        targetCtx.moveTo(0, -r * 0.72);
+        targetCtx.quadraticCurveTo(r * 0.68, -r * 0.65, r * 0.72, r * 0.35);
+        targetCtx.lineTo(r * 0.88, r * 0.56);
+        targetCtx.lineTo(-r * 0.88, r * 0.56);
+        targetCtx.lineTo(-r * 0.72, r * 0.35);
+        targetCtx.quadraticCurveTo(-r * 0.68, -r * 0.65, 0, -r * 0.72);
+        targetCtx.fill();
+        targetCtx.stroke();
+        targetCtx.fillStyle = '#B45309';
+        targetCtx.beginPath();
+        targetCtx.arc(0, r * 0.72, r * 0.2, 0, Math.PI * 2);
+        targetCtx.fill();
+      } else if (id === 'gift') {
+        targetCtx.fillStyle = '#EF4444';
+        targetCtx.strokeStyle = '#FCA5A5';
+        targetCtx.lineWidth = Math.max(1, size * 0.045);
+        targetCtx.fillRect(-r * 0.72, -r * 0.38, r * 1.44, r * 1.12);
+        targetCtx.strokeRect(-r * 0.72, -r * 0.38, r * 1.44, r * 1.12);
+        targetCtx.fillStyle = '#FBBF24';
+        targetCtx.fillRect(-r * 0.14, -r * 0.38, r * 0.28, r * 1.12);
+        targetCtx.fillRect(-r * 0.72, -r * 0.05, r * 1.44, r * 0.22);
+      } else if (id === 'snow') {
+        targetCtx.strokeStyle = '#BAE6FD';
+        targetCtx.lineWidth = Math.max(1.5, size * 0.07);
+        targetCtx.lineCap = 'round';
+        for (let k = 0; k < 3; k++) {
+          const a = (k * Math.PI) / 3;
+          targetCtx.beginPath();
+          targetCtx.moveTo(Math.cos(a) * -r * 0.84, Math.sin(a) * -r * 0.84);
+          targetCtx.lineTo(Math.cos(a) * r * 0.84, Math.sin(a) * r * 0.84);
+          targetCtx.stroke();
+        }
+      } else if (id === 'card') {
+        targetCtx.fillStyle = '#FEF3C7';
+        targetCtx.strokeStyle = '#F59E0B';
+        targetCtx.lineWidth = Math.max(1, size * 0.05);
+        targetCtx.fillRect(-r * 0.78, -r * 0.56, r * 1.56, r * 1.12);
+        targetCtx.strokeRect(-r * 0.78, -r * 0.56, r * 1.56, r * 1.12);
+        targetCtx.strokeStyle = '#D97706';
+        targetCtx.beginPath();
+        targetCtx.moveTo(-r * 0.75, -r * 0.52);
+        targetCtx.lineTo(0, r * 0.1);
+        targetCtx.lineTo(r * 0.75, -r * 0.52);
+        targetCtx.stroke();
+      } else {
+        targetCtx.fillStyle = '#DC2626';
+        targetCtx.strokeStyle = '#FCA5A5';
+        targetCtx.lineWidth = Math.max(1, size * 0.05);
+        targetCtx.beginPath();
+        targetCtx.arc(0, r * 0.12, r * 0.72, 0, Math.PI * 2);
+        targetCtx.fill();
+        targetCtx.stroke();
+        targetCtx.fillStyle = '#FBBF24';
+        targetCtx.fillRect(-r * 0.22, -r * 0.76, r * 0.44, r * 0.24);
+      }
+      targetCtx.restore();
+    }
+
+    const state = {
+      view: 'creator',
+      treeId: '',
+      name: 'Hoang Minh Nhat',
+      welcomeMsg: 'Gửi một lời chúc Giáng Sinh lên cây thông của mình nhé.',
+      mode: 'spiral', // 'spiral' | 'tiers' | 'flat'
+      color: '#fbbf24',
+      fontSize: 15,
+      bgType: 'park', // 'park' | 'night' | 'emerald' | 'custom'
+      bgData: '',
+      bgBackupData: '',
+      bgUrl: '',
+      bgId: '',
+      bgTier: 0, // 0: chưa có, 1: backup/chunks, 2: HD
+      overlay: 20,
+      ownerPass: '',
+      ownerHash: '',
+      guestPreviewMode: false,
+      justPublishedPass: '',
+      ytId: DEFAULT_YT_ID,
+      musicEnabled: true,
+      musicVolume: 80,
+      musicSource: 'youtube', // 'youtube' | 'mp3'
+      ytDockExpanded: false,
+      selectedOrnament: 'gift',
+      selectedUnlockMode: 'now', // 'now' | 'xmas25'
+      greetings: [],
+      rotY: 0,
+      velY: 0,
+      autoSpin: true
+    };
+
+    let bgImageObj = null;
+    let pollTimer = null;
+    let sseSource = null;
+    let modalCountdownTimer = null;
+
+    // =========================================================================
+    // 2. BẢO MẬT MẬT KHẨU CHỦ CÂY (HÀM BĂM 64-BIT THUẦN JS)
+    // =========================================================================
+    function generateRandomPin() {
+      return String(Math.floor(1000 + Math.random() * 9000));
+    }
+
+    function hashOwnerPassword(treeId, pass) {
+      const input = `ctnoel3d::${String(treeId || '').trim()}::${String(pass || '').trim()}`;
+      let h1 = 0xdeadbeef ^ input.length;
+      let h2 = 0x41c6ce57 ^ input.length;
+      for (let i = 0; i < input.length; i++) {
+        const ch = input.charCodeAt(i);
+        h1 = Math.imul(h1 ^ ch, 2654435761);
+        h2 = Math.imul(h2 ^ ch, 1597334677);
+      }
+      h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+      h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+      return (h2 >>> 0).toString(16).padStart(8, '0') + (h1 >>> 0).toString(16).padStart(8, '0');
+    }
+
+    function getOwnedTreeIds() {
+      try { return JSON.parse(localStorage.getItem('my_owned_trees') || '[]'); } catch (e) { return []; }
+    }
+
+    function markOwnedTree(treeId) {
+      if (!treeId) return;
+      try {
+        const list = getOwnedTreeIds();
+        if (!list.includes(treeId)) {
+          list.push(treeId);
+          localStorage.setItem('my_owned_trees', JSON.stringify(list));
+        }
+      } catch (e) {}
+    }
+
+    function unmarkOwnedTree(treeId) {
+      if (!treeId) return;
+      try {
+        const list = getOwnedTreeIds().filter(id => id !== treeId);
+        localStorage.setItem('my_owned_trees', JSON.stringify(list));
+      } catch (e) {}
+    }
+
+    function hasOwnerRightsOnDevice() {
+      return Boolean(state.treeId) && getOwnedTreeIds().includes(state.treeId);
+    }
+
+    function isOwnerSession() {
+      return hasOwnerRightsOnDevice() && !state.guestPreviewMode;
+    }
+
+    // =========================================================================
+    // 3. BỘ PHÁT NHẠC YOUTUBE IFRAME API (MẶC ĐỊNH LUÔN BẬT: 7Bh8FOTNWAE)
+    // =========================================================================
+    let ytPlayer = null;
+    let ytApiReady = false;
+    let ytIsPlaying = false;
+    let firstGestureUnlocked = false;
+    const localAudio = document.getElementById('localAudioPlayer');
+
+    function extractYouTubeId(input) {
+      const raw = (input || '').trim();
+      if (!raw) return '';
+      if (/^[a-zA-Z0-9_-]{11}$/.test(raw)) return raw;
+      try {
+        const normalized = raw.startsWith('http') ? raw : 'https://' + raw;
+        const url = new URL(normalized);
+        const host = url.hostname.replace(/^www\./, '').replace(/^m\./, '').replace(/^music\./, '');
+        if (host === 'youtu.be') {
+          const seg = url.pathname.split('/').filter(Boolean)[0];
+          if (seg && /^[a-zA-Z0-9_-]{11}$/.test(seg)) return seg;
+        }
+        if (host.includes('youtube.com')) {
+          const v = url.searchParams.get('v');
+          if (v && /^[a-zA-Z0-9_-]{11}$/.test(v)) return v;
+          const parts = url.pathname.split('/').filter(Boolean);
+          const idx = parts.findIndex(p => ['shorts', 'embed', 'live', 'v'].includes(p));
+          if (idx !== -1 && parts[idx + 1] && /^[a-zA-Z0-9_-]{11}$/.test(parts[idx + 1])) {
+            return parts[idx + 1];
+          }
+        }
+      } catch (e) {}
+      const regexMatch = raw.match(/(?:v=|\/embed\/|\/shorts\/|youtu\.be\/|\/live\/)([a-zA-Z0-9_-]{11})/);
+      return regexMatch ? regexMatch[1] : '';
+    }
+
+    function setMusicStatus(text, isWarn = false) {
+      const el = document.getElementById('musicStatusMsg');
+      if (!el) return;
+      el.textContent = text;
+      el.classList.toggle('warn', isWarn);
+    }
+
+    function updateMusicUI() {
+      const isOn = state.musicEnabled;
+      document.querySelectorAll('.music-toggle-label').forEach(el => {
+        el.textContent = isOn ? 'Đang bật nhạc' : 'Đã tắt nhạc';
+      });
+      document.getElementById('btnMusicToggleCreator').classList.toggle('active-toggle', isOn);
+      document.getElementById('btnMusicToggleShared').classList.toggle('active-toggle', isOn);
+
+      const stageMusicBtn = document.getElementById('btnStageMusic');
+      stageMusicBtn.textContent = isOn ? 'Tắt nhạc' : 'Bật nhạc';
+      stageMusicBtn.classList.toggle('active-toggle', isOn);
+
+      const dock = document.getElementById('ytDock');
+      dock.className = state.ytDockExpanded ? 'yt-dock-expanded' : 'yt-dock-collapsed';
+
+      const dockBtnText = state.ytDockExpanded ? 'Ẩn khung YouTube' : 'Mở khung YouTube';
+      document.getElementById('btnToggleYtDockCreator').textContent = dockBtnText;
+      document.getElementById('btnToggleYtDockShared').textContent = dockBtnText;
+
+      const badge = document.getElementById('musicSourceBadge');
+      if (state.musicSource === 'mp3') {
+        badge.textContent = 'Đang dùng: File MP3 từ máy';
+      } else if (state.ytId === DEFAULT_YT_ID) {
+        badge.textContent = 'YouTube: Chẳng Giống Giáng Sinh';
+      } else {
+        badge.textContent = `YouTube ID: ${state.ytId}`;
+      }
+
+      const pill = document.getElementById('autoplayUnlockPill');
+      if (!state.musicEnabled || ytIsPlaying || (state.musicSource === 'mp3' && !localAudio.paused)) {
+        pill.classList.add('hidden');
+      } else {
+        pill.classList.remove('hidden');
+      }
+    }
+
+    function loadYouTubeIframeAPI() {
+      if (window.YT && window.YT.Player) {
+        ytApiReady = true;
+        createOrUpdateYouTubePlayer(state.ytId);
+        return;
+      }
+      if (!document.getElementById('ytIframeApiScript')) {
+        const tag = document.createElement('script');
+        tag.id = 'ytIframeApiScript';
+        tag.src = 'https://www.youtube.com/iframe_api';
+        document.head.appendChild(tag);
+      }
+    }
+
+    window.onYouTubeIframeAPIReady = function () {
+      ytApiReady = true;
+      createOrUpdateYouTubePlayer(state.ytId);
+    };
+
+    function createOrUpdateYouTubePlayer(videoId) {
+      if (!ytApiReady || !videoId) return;
+
+      if (ytPlayer && typeof ytPlayer.loadVideoById === 'function') {
+        try {
+          ytPlayer.loadVideoById({ videoId });
+          ytPlayer.setVolume(state.musicVolume);
+          if (state.musicEnabled) {
+            ytPlayer.unMute();
+            ytPlayer.playVideo();
+          }
+          return;
+        } catch (e) {}
+      }
+
+      const mount = document.getElementById('ytPlayerMount');
+      mount.innerHTML = '';
+
+      const isHttp = window.location.protocol === 'http:' || window.location.protocol === 'https:';
+      const playerVars = {
+        playsinline: 1,
+        autoplay: 1,
+        controls: 1,
+        rel: 0,
+        loop: 1,
+        playlist: videoId
+      };
+      if (isHttp) playerVars.origin = window.location.origin;
+
+      ytPlayer = new YT.Player('ytPlayerMount', {
+        width: '220',
+        height: '124',
+        videoId: videoId,
+        playerVars: playerVars,
+        events: {
+          onReady: (e) => {
+            try {
+              const iframe = e.target.getIframe();
+              if (iframe) {
+                iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+                iframe.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture');
+              }
+            } catch (err) {}
+
+            e.target.setVolume(state.musicVolume);
+            if (state.musicEnabled && state.musicSource === 'youtube') {
+              try {
+                e.target.unMute();
+                e.target.playVideo();
+              } catch (err) {}
+            }
+            updateMusicUI();
+          },
+          onStateChange: (e) => {
+            if (e.data === YT.PlayerState.PLAYING) {
+              ytIsPlaying = true;
+              setMusicStatus(
+                state.ytId === DEFAULT_YT_ID
+                  ? 'Đang phát: Chẳng Giống Giáng Sinh (YouTube).'
+                  : `Đang phát nhạc YouTube (${state.ytId}).`,
+                false
+              );
+              updateMusicUI();
+            } else if (e.data === YT.PlayerState.ENDED) {
+              if (state.musicEnabled && state.musicSource === 'youtube') {
+                e.target.seekTo(0);
+                e.target.playVideo();
+              }
+            } else if (e.data === YT.PlayerState.PAUSED) {
+              ytIsPlaying = false;
+              updateMusicUI();
+            }
+          },
+          onError: (e) => {
+            ytIsPlaying = false;
+            const code = e.data;
+            if (window.location.protocol === 'file:') {
+              setMusicStatus(
+                `Lỗi YouTube (${code}): Đang mở file trực tiếp từ máy (file://) nên YouTube chặn phát nhạc. Hãy đẩy lên GitHub Pages (https://...) hoặc chọn file MP3 từ máy.`,
+                true
+              );
+            } else if (code === 101 || code === 150) {
+              setMusicStatus(
+                `Lỗi YouTube (${code}): Video này bị tắt quyền nhúng. Hãy dán link YouTube khác hoặc chọn file MP3 từ máy.`,
+                true
+              );
+            } else {
+              setMusicStatus(
+                `Không thể phát video YouTube (mã lỗi ${code}). Hãy thử bấm "Mở khung YouTube", đổi link khác hoặc chọn file MP3 từ máy.`,
+                true
+              );
+            }
+            updateMusicUI();
+          }
+        }
+      });
+
+      setTimeout(() => {
+        const iframe = document.querySelector('#ytPlayerFrameBox iframe');
+        if (iframe) {
+          iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+          iframe.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture');
+        }
+      }, 250);
+    }
+
+    function attemptUnlockPlayback() {
+      if (!state.musicEnabled) return;
+      if (state.musicSource === 'mp3') {
+        localAudio.volume = state.musicVolume / 100;
+        localAudio.play().then(() => {
+          firstGestureUnlocked = true;
+          updateMusicUI();
+        }).catch(() => {});
+        return;
+      }
+      if (ytPlayer && typeof ytPlayer.playVideo === 'function') {
+        try {
+          ytPlayer.unMute();
+          ytPlayer.setVolume(state.musicVolume);
+          ytPlayer.playVideo();
+          firstGestureUnlocked = true;
+        } catch (e) {}
+      }
+    }
+
+    function toggleMusicPlayback() {
+      state.musicEnabled = !state.musicEnabled;
+      if (state.musicSource === 'mp3') {
+        if (state.musicEnabled) {
+          localAudio.volume = state.musicVolume / 100;
+          localAudio.play().catch(() => {});
+        } else {
+          localAudio.pause();
+        }
+      } else if (ytPlayer && typeof ytPlayer.playVideo === 'function') {
+        try {
+          if (state.musicEnabled) {
+            ytPlayer.unMute();
+            ytPlayer.setVolume(state.musicVolume);
+            ytPlayer.playVideo();
+          } else {
+            ytPlayer.pauseVideo();
+            ytIsPlaying = false;
+          }
+        } catch (e) {}
+      }
+      updateMusicUI();
+    }
+
+    function setMusicVolume(val) {
+      state.musicVolume = Math.max(0, Math.min(100, Number(val) || 0));
+      document.getElementById('volumeSliderCreator').value = state.musicVolume;
+      document.getElementById('volumeSliderShared').value = state.musicVolume;
+      document.getElementById('volumeLabelCreator').textContent = state.musicVolume + '%';
+      localAudio.volume = state.musicVolume / 100;
+      if (ytPlayer && typeof ytPlayer.setVolume === 'function') {
+        try { ytPlayer.setVolume(state.musicVolume); } catch (e) {}
+      }
+    }
+
+    ['pointerdown', 'click', 'touchstart', 'keydown'].forEach(evtName => {
+      document.addEventListener(evtName, function onFirstGesture() {
+        if (!firstGestureUnlocked) attemptUnlockPlayback();
+      }, { once: true, passive: true });
+    });
+
+    // =========================================================================
+    // 4. THUẬT TOÁN XẾP CHỮ TIẾNG VIỆT & ĐỘNG CƠ 3D CANVAS XOAY 360°
+    // =========================================================================
+    function generateTreeLines(rawName) {
+      const trimmed = (rawName || '').trim().replace(/\s+/g, ' ');
+      if (!trimmed) return ['Nhất'];
+      const words = trimmed.split(' ');
+      const lines = [];
+      for (let w = words.length - 1; w >= 0; w--) {
+        const currentWord = words[w];
+        const trailingWords = w < words.length - 1 ? ' ' + words.slice(w + 1).join(' ') : '';
+        const chars = Array.from(currentWord);
+        for (let i = 1; i <= chars.length; i++) {
+          lines.push(chars.slice(0, i).join('') + trailingWords);
+        }
+      }
+      return lines;
+    }
+
+    const storyStage = document.getElementById('storyStage');
+    const storyBgFallback = document.getElementById('storyBgFallback');
+    const storyBgImg = document.getElementById('storyBgImg');
+    const storyOverlayDim = document.getElementById('storyOverlayDim');
+    const treeCanvas = document.getElementById('treeCanvas');
+    const ctx = treeCanvas.getContext('2d');
+
+    const snowflakes = Array.from({ length: 65 }, () => ({
+      x: Math.random(),
+      y: Math.random(),
+      r: 1 + Math.random() * 2.1,
+      vy: 0.001 + Math.random() * 0.002,
+      vx: (Math.random() - 0.5) * 0.0006,
+      alpha: 0.35 + Math.random() * 0.55
+    }));
+
+    const ledSparkles = Array.from({ length: 34 }, (_, i) => ({
+      t: i / 33,
+      angleOffset: Math.random() * Math.PI * 2,
+      phase: Math.random() * Math.PI * 2
+    }));
+
+    let projectedOrnamentHits = [];
+
+    function resizeCanvas() {
+      const rect = storyStage.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      treeCanvas.width = Math.round(rect.width * dpr);
+      treeCanvas.height = Math.round(rect.height * dpr);
+    }
+
+    // Cập nhật các lớp nền DOM (Gradient + <img> + Lớp phủ tối)
+    function updateStageBackgroundDOM() {
+      if (state.bgType === 'night') {
+        storyBgFallback.style.background = 'linear-gradient(180deg, #020617 0%, #0f172a 60%, #1e293b 100%)';
+      } else if (state.bgType === 'emerald') {
+        storyBgFallback.style.background = 'linear-gradient(180deg, #064e3b 0%, #0f766e 55%, #115e59 100%)';
+      } else {
+        storyBgFallback.style.background = 'radial-gradient(circle at 44% 28%, rgba(254, 240, 138, 0.36) 0%, rgba(245, 158, 11, 0.1) 34%, rgba(0,0,0,0) 62%), linear-gradient(180deg, #111625 0%, #26211e 62%, #3f342a 100%)';
+      }
+
+      const activeSrc = state.bgType === 'custom' ? (state.bgData || state.bgUrl || state.bgBackupData) : '';
+      if (activeSrc) {
+        if (storyBgImg.getAttribute('src') !== activeSrc) {
+          storyBgImg.src = activeSrc;
+        }
+        storyBgImg.classList.remove('hidden');
+      } else {
+        storyBgImg.classList.add('hidden');
+        storyBgImg.removeAttribute('src');
+      }
+
+      storyOverlayDim.style.background = `rgba(0, 0, 0, ${state.overlay / 100})`;
+      updateBgLoadingBadge();
+    }
+
+    storyBgImg.addEventListener('load', () => {
+      bgImageObj = storyBgImg;
+      updateBgLoadingBadge();
+    });
+
+    storyBgImg.addEventListener('error', () => {
+      if (state.bgBackupData && storyBgImg.src !== state.bgBackupData) {
+        storyBgImg.src = state.bgBackupData;
+      } else {
+        updateBgLoadingBadge();
+      }
+    });
+
+    function updateBgLoadingBadge() {
+      const badge = document.getElementById('bgLoadingBadge');
+      if (!badge) return;
+      const hasImgLoaded = storyBgImg && !storyBgImg.classList.contains('hidden') && storyBgImg.complete && storyBgImg.naturalWidth > 0;
+      const isLoadingCustomBg = state.view === 'shared' && state.bgType === 'custom' && !hasImgLoaded;
+      badge.classList.toggle('hidden', !isLoadingCustomBg);
+    }
+
+    // Vẽ nền khi xuất ảnh PNG 1080x1920
+    function drawBackgroundOnExportContext(targetCtx, W, H) {
+      if (state.bgType === 'custom' && bgImageObj && bgImageObj.complete && bgImageObj.naturalWidth > 0) {
+        try {
+          const imgRatio = bgImageObj.naturalWidth / bgImageObj.naturalHeight;
+          const targetRatio = W / H;
+          let dw = W, dh = H, ox = 0, oy = 0;
+          if (imgRatio > targetRatio) {
+            dw = H * imgRatio;
+            ox = -(dw - W) / 2;
+          } else {
+            dh = W / imgRatio;
+            oy = -(dh - H) / 2;
+          }
+          targetCtx.drawImage(bgImageObj, ox, oy, dw, dh);
+        } catch (e) {
+          drawGradientFallback(targetCtx, W, H);
+        }
+      } else {
+        drawGradientFallback(targetCtx, W, H);
+      }
+
+      if (state.overlay > 0) {
+        targetCtx.fillStyle = `rgba(0, 0, 0, ${state.overlay / 100})`;
+        targetCtx.fillRect(0, 0, W, H);
+      }
+    }
+
+    function drawGradientFallback(targetCtx, W, H) {
+      const grad = targetCtx.createLinearGradient(0, 0, 0, H);
+      if (state.bgType === 'night') {
+        grad.addColorStop(0, '#020617');
+        grad.addColorStop(0.6, '#0f172a');
+        grad.addColorStop(1, '#1e293b');
+      } else if (state.bgType === 'emerald') {
+        grad.addColorStop(0, '#064e3b');
+        grad.addColorStop(0.55, '#0f766e');
+        grad.addColorStop(1, '#115e59');
+      } else {
+        grad.addColorStop(0, '#111625');
+        grad.addColorStop(0.62, '#26211e');
+        grad.addColorStop(1, '#3f342a');
+      }
+      targetCtx.fillStyle = grad;
+      targetCtx.fillRect(0, 0, W, H);
+
+      if (state.bgType === 'park') {
+        const glow = targetCtx.createRadialGradient(W * 0.44, H * 0.28, 2, W * 0.44, H * 0.28, W * 0.55);
+        glow.addColorStop(0, 'rgba(254, 240, 138, 0.38)');
+        glow.addColorStop(0.4, 'rgba(245, 158, 11, 0.12)');
+        glow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        targetCtx.fillStyle = glow;
+        targetCtx.fillRect(0, 0, W, H);
+      }
+    }
+
+    function drawStar(targetCtx, cx, cy, outerR, innerR, color) {
+      targetCtx.save();
+      targetCtx.fillStyle = color;
+      targetCtx.shadowColor = color;
+      targetCtx.shadowBlur = outerR * 1.1;
+      targetCtx.beginPath();
+      for (let i = 0; i < 10; i++) {
+        const r = i % 2 === 0 ? outerR : innerR;
+        const a = (i * Math.PI) / 5 - Math.PI / 2;
+        const px = cx + Math.cos(a) * r;
+        const py = cy + Math.sin(a) * r;
+        if (i === 0) targetCtx.moveTo(px, py);
+        else targetCtx.lineTo(px, py);
+      }
+      targetCtx.closePath();
+      targetCtx.fill();
+      targetCtx.restore();
+    }
+
+    function drawScene(targetCtx, W, H, timeSec, recordHits, drawBgInCanvas) {
+      if (drawBgInCanvas) {
+        drawBackgroundOnExportContext(targetCtx, W, H);
+      } else {
+        targetCtx.clearRect(0, 0, W, H);
+      }
+
+      // 1. Tuyết rơi
+      targetCtx.save();
+      for (const f of snowflakes) {
+        targetCtx.fillStyle = `rgba(255, 255, 255, ${f.alpha})`;
+        targetCtx.beginPath();
+        targetCtx.arc(f.x * W, f.y * H, f.r * (W / 310), 0, Math.PI * 2);
+        targetCtx.fill();
+      }
+      targetCtx.restore();
+
+      const lines = generateTreeLines(state.name);
+      const scaleUnit = W / 310;
+      const baseFont = state.fontSize * scaleUnit;
+      const cx = W * 0.5;
+      const topY = H * 0.2;
+      const bottomY = H * 0.78;
+      const treeH = bottomY - topY;
+      const focal = 420 * scaleUnit;
+
+      if (recordHits) projectedOrnamentHits = [];
+
+      // 2. Gốc cây
+      const trunkW = 20 * scaleUnit;
+      const trunkH = 26 * scaleUnit;
+      const trunkGrad = targetCtx.createLinearGradient(cx, bottomY, cx, bottomY + trunkH);
+      trunkGrad.addColorStop(0, '#92400e');
+      trunkGrad.addColorStop(1, '#451a03');
+      targetCtx.fillStyle = trunkGrad;
+      targetCtx.beginPath();
+      targetCtx.roundRect(cx - trunkW / 2, bottomY + 6 * scaleUnit, trunkW, trunkH, 4 * scaleUnit);
+      targetCtx.fill();
+
+      // 3. Hàng đợi Z-sorting (chữ 3D + đèn LED + vật trang trí)
+      const renderQueue = [];
+      const rotRad = (state.rotY * Math.PI) / 180;
+
+      if (state.mode === 'flat') {
+        const stepY = treeH / Math.max(lines.length, 1);
+        lines.forEach((txt, idx) => {
+          renderQueue.push({
+            kind: 'text',
+            text: txt,
+            x: cx,
+            y: topY + (idx + 0.5) * stepY,
+            z: 0,
+            scale: 1,
+            alpha: 1,
+            size: baseFont
+          });
+        });
+      } else if (state.mode === 'tiers') {
+        const faces = [0, Math.PI / 2, Math.PI, (3 * Math.PI) / 2];
+        const total = lines.length;
+        faces.forEach(faceRad => {
+          lines.forEach((txt, idx) => {
+            const p = total > 1 ? idx / (total - 1) : 0.5;
+            const y3d = topY + p * treeH;
+            const r3d = (12 + p * 34) * scaleUnit;
+            const a = faceRad + rotRad;
+            const x3d = Math.sin(a) * r3d;
+            const z3d = Math.cos(a) * r3d;
+            const proj = focal / (focal - z3d);
+            const depthNorm = (z3d + 50 * scaleUnit) / (100 * scaleUnit);
+            renderQueue.push({
+              kind: 'text',
+              text: txt,
+              x: cx + x3d * proj,
+              y: y3d,
+              z: z3d,
+              scale: proj,
+              alpha: 0.35 + Math.max(0, Math.min(1, depthNorm)) * 0.65,
+              size: baseFont * proj
+            });
+          });
+        });
+      } else {
+        const total = lines.length;
+        const turns = 2.6;
+        lines.forEach((txt, idx) => {
+          const p = total > 1 ? idx / (total - 1) : 0.5;
+          const y3d = topY + p * treeH;
+          const r3d = (12 + p * 74) * scaleUnit;
+          const a = p * Math.PI * 2 * turns + rotRad;
+          const x3d = Math.sin(a) * r3d;
+          const z3d = Math.cos(a) * r3d;
+          const proj = focal / (focal - z3d);
+          const depthNorm = (z3d + 90 * scaleUnit) / (180 * scaleUnit);
+          renderQueue.push({
+            kind: 'text',
+            text: txt,
+            x: cx + x3d * proj,
+            y: y3d,
+            z: z3d,
+            scale: proj,
+            alpha: 0.36 + Math.max(0, Math.min(1, depthNorm)) * 0.64,
+            size: baseFont * 0.96 * proj
+          });
+        });
+
+        ledSparkles.forEach(sp => {
+          const y3d = topY + sp.t * treeH;
+          const r3d = (16 + sp.t * 80) * scaleUnit;
+          const a = sp.t * Math.PI * 2 * turns + Math.PI + rotRad;
+          const x3d = Math.sin(a) * r3d;
+          const z3d = Math.cos(a) * r3d;
+          const proj = focal / (focal - z3d);
+          const twinkle = 0.45 + 0.55 * Math.sin(timeSec * 3.5 + sp.phase);
+          renderQueue.push({
+            kind: 'led',
+            x: cx + x3d * proj,
+            y: y3d,
+            z: z3d,
+            r: 2.3 * scaleUnit * proj,
+            alpha: twinkle
+          });
+        });
+      }
+
+      // 4. Vật trang trí (lời chúc) xoay 3D quanh tán cây
+      const gCount = state.greetings.length;
+      state.greetings.forEach((g, idx) => {
+        const p = (idx + 0.5) / Math.max(gCount, 1);
+        const y3d = topY + (0.1 + p * 0.82) * treeH;
+        const r3d = (28 + p * 68) * scaleUnit;
+        const a = idx * 2.39996 + rotRad;
+        const x3d = Math.sin(a) * r3d;
+        const z3d = Math.cos(a) * r3d;
+        const proj = focal / (focal - z3d);
+        const ornDef = ORNAMENT_ITEMS.find(o => o.id === g.ornament) || ORNAMENT_ITEMS[3];
+
+        renderQueue.push({
+          kind: 'ornament',
+          greeting: g,
+          ornDef,
+          idx,
+          x: cx + x3d * proj,
+          y: y3d,
+          z: z3d,
+          scale: proj,
+          alpha: z3d < -20 * scaleUnit ? 0.62 : 1
+        });
+      });
+
+      renderQueue.sort((a, b) => a.z - b.z);
+
+      // 5. Render từng phần tử
+      for (const item of renderQueue) {
+        if (item.kind === 'led') {
+          targetCtx.save();
+          targetCtx.globalAlpha = item.alpha;
+          targetCtx.fillStyle = state.color;
+          targetCtx.shadowColor = state.color;
+          targetCtx.shadowBlur = 8 * scaleUnit;
+          targetCtx.beginPath();
+          targetCtx.arc(item.x, item.y, item.r, 0, Math.PI * 2);
+          targetCtx.fill();
+          targetCtx.restore();
+        } else if (item.kind === 'text') {
+          targetCtx.save();
+          targetCtx.globalAlpha = item.alpha;
+          targetCtx.font = `800 ${Math.max(8, item.size).toFixed(1)}px "Be Vietnam Pro", sans-serif`;
+          targetCtx.textAlign = 'center';
+          targetCtx.textBaseline = 'middle';
+          targetCtx.fillStyle = state.color;
+          targetCtx.shadowColor = state.color;
+          targetCtx.shadowBlur = 12 * scaleUnit;
+          targetCtx.fillText(item.text, item.x, item.y);
+          targetCtx.restore();
+        } else if (item.kind === 'ornament') {
+          const size = 30 * scaleUnit * item.scale;
+          const half = size / 2;
+          const swing = Math.sin(timeSec * 2.6 + (item.idx || 0) * 1.3) * 0.12;
+          const ornImg = ornamentImgCache[item.ornDef.id];
+
+          targetCtx.save();
+          targetCtx.globalAlpha = item.alpha;
+          targetCtx.translate(item.x, item.y);
+
+          // Sợi dây treo mảnh
+          targetCtx.strokeStyle = 'rgba(253, 230, 138, 0.78)';
+          targetCtx.lineWidth = Math.max(1, 1.3 * scaleUnit);
+          targetCtx.beginPath();
+          targetCtx.moveTo(0, -half - 9 * scaleUnit * item.scale);
+          targetCtx.lineTo(0, -half + 2 * scaleUnit * item.scale);
+          targetCtx.stroke();
+
+          // Vẽ đúng hình vật trang trí đã chọn
+          targetCtx.save();
+          targetCtx.rotate(swing);
+          targetCtx.shadowColor = item.ornDef.color;
+          targetCtx.shadowBlur = 11 * scaleUnit;
+
+          if (ornImg && ornImg.complete && ornImg.naturalWidth > 0) {
+            targetCtx.drawImage(ornImg, -half, -half, size, size);
+          } else {
+            drawOrnamentVectorFallback(targetCtx, item.ornDef.id, size);
+          }
+          targetCtx.restore();
+
+          // Huy hiệu ổ khóa màu vàng ở góc trên bên phải nếu bị hẹn mở ngày 25/12
+          if (isGreetingTimeLocked(item.greeting)) {
+            const br = Math.max(4.5, 6.2 * scaleUnit * item.scale);
+            const bx = half * 0.74;
+            const by = -half * 0.64;
+            targetCtx.save();
+            targetCtx.fillStyle = '#0b1120';
+            targetCtx.strokeStyle = '#fbbf24';
+            targetCtx.lineWidth = Math.max(1, 1.3 * scaleUnit);
+            targetCtx.beginPath();
+            targetCtx.arc(bx, by, br, 0, Math.PI * 2);
+            targetCtx.fill();
+            targetCtx.stroke();
+
+            const lw = br * 0.82;
+            const lh = br * 0.66;
+            targetCtx.fillStyle = '#fbbf24';
+            targetCtx.fillRect(bx - lw / 2, by - lh * 0.14, lw, lh);
+            targetCtx.strokeStyle = '#fbbf24';
+            targetCtx.lineWidth = Math.max(0.9, br * 0.22);
+            targetCtx.beginPath();
+            targetCtx.arc(bx, by - lh * 0.16, lw * 0.32, Math.PI, 0);
+            targetCtx.stroke();
+            targetCtx.restore();
+          }
+
+          // Nhãn tên người gửi phía dưới
+          const tagText = (item.greeting.sender || 'Bạn').slice(0, 11);
+          targetCtx.font = `600 ${Math.round(8.5 * scaleUnit * item.scale)}px "Be Vietnam Pro", sans-serif`;
+          const tw = targetCtx.measureText(tagText).width + 10 * scaleUnit;
+          const th = 14 * scaleUnit * item.scale;
+          const ty = half + 8 * scaleUnit * item.scale;
+          targetCtx.fillStyle = 'rgba(11, 17, 32, 0.86)';
+          targetCtx.beginPath();
+          targetCtx.roundRect(-tw / 2, ty - th / 2, tw, th, 7 * scaleUnit);
+          targetCtx.fill();
+          targetCtx.fillStyle = '#f8fafc';
+          targetCtx.textAlign = 'center';
+          targetCtx.textBaseline = 'middle';
+          targetCtx.fillText(tagText, 0, ty + 0.5);
+          targetCtx.restore();
+
+          if (recordHits) {
+            projectedOrnamentHits.push({
+              x: item.x,
+              y: item.y,
+              r: half + 8 * scaleUnit,
+              greeting: item.greeting
+            });
+          }
+        }
+      }
+
+      // 6. Ngôi sao đỉnh cây
+      drawStar(targetCtx, cx, topY - 22 * scaleUnit, 14 * scaleUnit, 6 * scaleUnit, '#fde047');
+    }
+
+    function startRenderLoop() {
+      function frame(now) {
+        for (const f of snowflakes) {
+          f.y += f.vy;
+          f.x += f.vx;
+          if (f.y > 1) { f.y = -0.02; f.x = Math.random(); }
+          if (f.x > 1) f.x = 0;
+          if (f.x < 0) f.x = 1;
+        }
+
+        if (!isHorizontalDragging) {
+          if (Math.abs(state.velY) > 0.02) {
+            state.rotY = (state.rotY + state.velY) % 360;
+            state.velY *= 0.94;
+          } else if (state.autoSpin && state.mode !== 'flat') {
+            state.rotY = (state.rotY + 0.42) % 360;
+          }
+        }
+
+        if (treeCanvas.width && treeCanvas.height) {
+          drawScene(ctx, treeCanvas.width, treeCanvas.height, now / 1000, true, false);
+        }
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }
+
+    // =========================================================================
+    // 5. CỬ CHỈ XOAY 3D CÓ QUÁN TÍNH & CHẠM VẬT TRANG TRÍ
+    // =========================================================================
+    let pStartX = 0, pStartY = 0, pLastX = 0;
+    let isPointerDown = false;
+    let isHorizontalDragging = false;
+
+    treeCanvas.addEventListener('pointerdown', (e) => {
+      isPointerDown = true;
+      isHorizontalDragging = false;
+      pStartX = e.clientX;
+      pStartY = e.clientY;
+      pLastX = e.clientX;
+      state.velY = 0;
+    });
+
+    window.addEventListener('pointermove', (e) => {
+      if (!isPointerDown) return;
+      const dx = e.clientX - pStartX;
+      const dy = e.clientY - pStartY;
+
+      if (!isHorizontalDragging) {
+        if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 6) {
+          isHorizontalDragging = true;
+        } else {
+          return;
+        }
+      }
+
+      const stepDx = e.clientX - pLastX;
+      pLastX = e.clientX;
+      state.rotY = (state.rotY + stepDx * 0.72) % 360;
+      state.velY = stepDx * 0.45;
+    });
+
+    treeCanvas.addEventListener('pointerup', (e) => {
+      const dist = Math.hypot(e.clientX - pStartX, e.clientY - pStartY);
+      if (dist < 8 && projectedOrnamentHits.length > 0) {
+        const rect = treeCanvas.getBoundingClientRect();
+        const scaleX = treeCanvas.width / rect.width;
+        const scaleY = treeCanvas.height / rect.height;
+        const cx = (e.clientX - rect.left) * scaleX;
+        const cy = (e.clientY - rect.top) * scaleY;
+
+        for (let i = projectedOrnamentHits.length - 1; i >= 0; i--) {
+          const hit = projectedOrnamentHits[i];
+          if (Math.hypot(cx - hit.x, cy - hit.y) <= hit.r) {
+            openGreetingCardModal(hit.greeting);
+            break;
+          }
+        }
+      }
+      isPointerDown = false;
+      isHorizontalDragging = false;
+    });
+
+    window.addEventListener('pointerup', () => {
+      isPointerDown = false;
+      isHorizontalDragging = false;
+    });
+
+    // =========================================================================
+    // 6. MÃ HÓA CẤU HÌNH URL (&c=) & ĐỒNG BỘ SSE NTFY.SH + LOCALSTORAGE
+    // =========================================================================
+    function getTopicUrl(treeId) {
+      return `https://ntfy.sh/ctnoel3d_${treeId}`;
+    }
+
+    function encodeConfigToUrlParam(cfg) {
+      try {
+        const json = JSON.stringify(cfg);
+        const bytes = new TextEncoder().encode(json);
+        let bin = '';
+        for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+        return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function decodeConfigFromUrlParam(str) {
+      if (!str) return null;
+      try {
+        let b64 = str.replace(/-/g, '+').replace(/_/g, '/');
+        while (b64.length % 4) b64 += '=';
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        const json = new TextDecoder().decode(bytes);
+        return JSON.parse(json);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function getSentMsgIds() {
+      try { return JSON.parse(localStorage.getItem('my_sent_msgs') || '[]'); } catch (e) { return []; }
+    }
+
+    function markSentMsg(msgId) {
+      try {
+        const list = getSentMsgIds();
+        if (!list.includes(msgId)) {
+          list.push(msgId);
+          localStorage.setItem('my_sent_msgs', JSON.stringify(list));
+        }
+      } catch (e) {}
+    }
+
+    function saveLocalTreeCache() {
+      if (!state.treeId) return;
+      try {
+        localStorage.setItem('ctnoel3d_cache_' + state.treeId, JSON.stringify({
+          config: {
+            name: state.name,
+            welcomeMsg: state.welcomeMsg,
+            mode: state.mode,
+            color: state.color,
+            fontSize: state.fontSize,
+            bgType: state.bgType,
+            bgId: state.bgType === 'custom' ? state.bgId : '',
+            bgUrl: state.bgType === 'custom' ? state.bgUrl : '',
+            bgData: state.bgType === 'custom' ? (state.bgData || state.bgBackupData) : '',
+            overlay: state.overlay,
+            ytId: state.ytId,
+            oh: state.ownerHash
+          },
+          greetings: state.greetings
+        }));
+      } catch (e) {}
+    }
+
+    function loadLocalTreeCache(treeId) {
+      try {
+        const raw = localStorage.getItem('ctnoel3d_cache_' + treeId);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function mergeGreetings(listA, listB) {
+      const map = new Map();
+      [...(listA || []), ...(listB || [])].forEach(g => {
+        if (g && g.msgId && g.message) map.set(g.msgId, g);
+      });
+      return Array.from(map.values()).sort((a, b) => (a.ts || 0) - (b.ts || 0));
+    }
+
+    async function publishNtfy(treeId, payloadObj, maxRetries = 2) {
+      for (let attempt = 0; attempt <= maxRetries; attempt++) {
+        try {
+          const res = await fetch(getTopicUrl(treeId), {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+            body: JSON.stringify(payloadObj)
+          });
+          if (res.ok) return true;
+          if (res.status === 429 && attempt < maxRetries) {
+            await new Promise(r => setTimeout(r, 900 * (attempt + 1)));
+            continue;
+          }
+        } catch (e) {}
+        if (attempt < maxRetries) {
+          await new Promise(r => setTimeout(r, 350 * (attempt + 1)));
+        }
+      }
+      return false;
+    }
+
+    async function uploadHdBackgroundAttachment(treeId, bgId, dataUrl) {
+      try {
+        const blob = await (await fetch(dataUrl)).blob();
+        const res = await fetch(getTopicUrl(treeId), {
+          method: 'POST',
+          headers: {
+            'Filename': `${bgId}.jpg`,
+            'Title': `bg_hd:${bgId}`
+          },
+          body: blob
+        });
+        if (res.ok) return true;
+      } catch (e) {}
+
+      // Fallback gửi text/plain nếu trình duyệt hạn chế binary blob
+      try {
+        const res2 = await fetch(getTopicUrl(treeId), {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+          body: JSON.stringify({ type: 'bg_hd_inline', bgId, d: dataUrl })
+        });
+        return res2.ok;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    const bgChunkStore = new Map();
+
+    function handleIncomingNtfyPacket(packet) {
+      if (!packet) return;
+
+      // 1. Kiểm tra tệp đính kèm ảnh HD (attachment.url)
+      if (packet.attachment && packet.attachment.url) {
+        const attUrl = packet.attachment.url;
+        const attName = (packet.attachment.name || '').toLowerCase();
+        const title = packet.title || '';
+        const isBgAtt = title.startsWith('bg_hd:') || attName.endsWith('.jpg') || attName.endsWith('.jpeg') || attName.endsWith('.png');
+        if (isBgAtt) {
+          const attBgId = title.startsWith('bg_hd:') ? title.slice(6) : attName.replace(/\.(jpg|jpeg|png)$/i, '');
+          if (!state.bgId || !attBgId || attBgId === state.bgId) {
+            state.bgUrl = attUrl;
+            state.bgType = 'custom';
+            state.bgTier = 2;
+            updateStageBackgroundDOM();
+          }
+        }
+      }
+
+      if (!packet.message) return;
+      let data = null;
+      try { data = JSON.parse(packet.message); } catch (e) { return; }
+      if (!data || !data.type) return;
+
+      if (data.type === 'config' && data.config) {
+        applyTreeConfig(data.config);
+      } else if (data.type === 'greeting' && data.greeting) {
+        const merged = mergeGreetings(state.greetings, [data.greeting]);
+        if (merged.length !== state.greetings.length) {
+          state.greetings = merged;
+          renderWishesList();
+          saveLocalTreeCache();
+        }
+      } else if (data.type === 'bg_hd_inline' && data.bgId && typeof data.d === 'string' && data.d.startsWith('data:image/')) {
+        if (!state.bgId || data.bgId === state.bgId) {
+          state.bgData = data.d;
+          state.bgType = 'custom';
+          state.bgTier = 2;
+          updateStageBackgroundDOM();
+        }
+      } else if (data.type === 'bg_chunk' && data.bgId && typeof data.i === 'number' && typeof data.n === 'number' && typeof data.d === 'string') {
+        if (!bgChunkStore.has(data.bgId)) {
+          bgChunkStore.set(data.bgId, { n: data.n, parts: new Map() });
+        }
+        const entry = bgChunkStore.get(data.bgId);
+        entry.n = data.n;
+        entry.parts.set(data.i, data.d);
+
+        if (entry.n > 0 && entry.parts.size === entry.n && state.bgTier < 2) {
+          const ordered = [];
+          let ok = true;
+          for (let idx = 0; idx < entry.n; idx++) {
+            if (!entry.parts.has(idx)) { ok = false; break; }
+            ordered.push(entry.parts.get(idx));
+          }
+          if (ok) {
+            const fullDataUrl = ordered.join('');
+            if (fullDataUrl.startsWith('data:image/')) {
+              state.bgBackupData = fullDataUrl;
+              if (!state.bgData && !state.bgUrl) {
+                state.bgType = 'custom';
+                state.bgTier = 1;
+                updateStageBackgroundDOM();
+              }
+            }
+          }
+        }
+      }
+    }
+
+    async function pollNtfyTree(treeId, silent = true) {
+      if (!treeId) return;
+      try {
+        const res = await fetch(`${getTopicUrl(treeId)}/json?poll=1&since=all&_t=${Date.now()}`, {
+          cache: 'no-store'
+        });
+        if (!res.ok) return;
+        const text = await res.text();
+        const lines = text.split('\n').filter(Boolean);
+        for (const line of lines) {
+          try {
+            const packet = JSON.parse(line);
+            handleIncomingNtfyPacket(packet);
+          } catch (err) {}
+        }
+        saveLocalTreeCache();
+        if (!silent) showToast('Đã đồng bộ lời chúc mới nhất');
+      } catch (e) {}
+    }
+
+    function stopRealtimeSync() {
+      if (sseSource) {
+        try { sseSource.close(); } catch (e) {}
+        sseSource = null;
+      }
+      if (pollTimer) {
+        clearInterval(pollTimer);
+        pollTimer = null;
+      }
+    }
+
+    function startRealtimeSync(treeId) {
+      stopRealtimeSync();
+      if (!treeId) return;
+
+      if (typeof EventSource === 'function') {
+        try {
+          sseSource = new EventSource(`${getTopicUrl(treeId)}/sse`);
+          sseSource.onmessage = (ev) => {
+            try {
+              const packet = JSON.parse(ev.data);
+              handleIncomingNtfyPacket(packet);
+            } catch (err) {}
+          };
+          sseSource.onerror = () => {
+            // Nếu SSE ngắt tạm thời, vẫn có fallback poll 30s
+          };
+        } catch (e) {}
+      }
+
+      // Fallback đồng bộ mỗi 30 giây (tránh 429)
+      pollTimer = setInterval(() => {
+        if (!sseSource || sseSource.readyState !== 1) {
+          pollNtfyTree(treeId, true);
+        }
+      }, 30000);
+    }
+
+    function applyTreeConfig(cfg) {
+      if (!cfg) return;
+      state.name = cfg.name || 'Hoang Minh Nhat';
+      state.welcomeMsg = cfg.welcomeMsg || 'Gửi một lời chúc Giáng Sinh lên cây thông của mình nhé.';
+      state.mode = cfg.mode || 'spiral';
+      state.color = cfg.color || '#fbbf24';
+      state.fontSize = Number(cfg.fontSize) || 15;
+      state.bgType = cfg.bgType || 'park';
+      if (cfg.bgId) state.bgId = cfg.bgId;
+      if (cfg.bgUrl && !state.bgUrl) state.bgUrl = cfg.bgUrl;
+      if (cfg.bgData && !state.bgData) state.bgData = cfg.bgData;
+      state.overlay = typeof cfg.overlay === 'number' ? cfg.overlay : 20;
+      if (cfg.oh) state.ownerHash = cfg.oh;
+
+      if (cfg.ytId && cfg.ytId !== state.ytId) {
+        state.ytId = cfg.ytId;
+        document.getElementById('ytUrlInput').value = `https://www.youtube.com/watch?v=${state.ytId}`;
+        if (state.musicSource === 'youtube') {
+          createOrUpdateYouTubePlayer(state.ytId);
+        }
+      }
+
+      if (state.view === 'shared') {
+        const owner = state.name.trim() || 'Hoang Minh Nhat';
+        document.getElementById('headerTitle').innerHTML = `Cây thông của ${escapeHtml(owner)} <span class="version-badge">v2.8</span>`;
+        document.getElementById('sharedOwnerTitle').textContent = `Cây thông Giáng Sinh của ${owner}`;
+        document.getElementById('sharedGreetingText').textContent = state.welcomeMsg;
+        renderPrivacyBar();
+      }
+      updateStageBackgroundDOM();
+      updateMusicUI();
+    }
+
+    // =========================================================================
+    // 7. UPLOAD ẢNH CẮT GIỮA 9:16 (HD 540x960 + BACKUP 360x640) & XUẤT PNG
+    // =========================================================================
+    function renderCenterCropped916(source, srcW, srcH, outW, outH, quality) {
+      const targetRatio = 9 / 16;
+      const srcRatio = srcW / srcH;
+      let sx = 0, sy = 0, sw = srcW, sh = srcH;
+
+      if (srcRatio > targetRatio) {
+        sw = Math.round(srcH * targetRatio);
+        sx = Math.round((srcW - sw) / 2);
+      } else {
+        sh = Math.round(srcW / targetRatio);
+        sy = Math.round((srcH - sh) / 2);
+      }
+
+      const c = document.createElement('canvas');
+      c.width = outW;
+      c.height = outH;
+      const cctx = c.getContext('2d');
+      cctx.imageSmoothingEnabled = true;
+      cctx.imageSmoothingQuality = 'high';
+      cctx.drawImage(source, sx, sy, sw, sh, 0, 0, outW, outH);
+      return c.toDataURL('image/jpeg', quality);
+    }
+
+    function buildHdAndBackupImages(source, srcW, srcH) {
+      const hdDataUrl = renderCenterCropped916(source, srcW, srcH, 540, 960, 0.85);
+      let backupDataUrl = renderCenterCropped916(source, srcW, srcH, 360, 640, 0.56);
+      if (backupDataUrl.length > 24000) {
+        backupDataUrl = renderCenterCropped916(source, srcW, srcH, 300, 533, 0.46);
+      }
+      if (backupDataUrl.length > 24000) {
+        backupDataUrl = renderCenterCropped916(source, srcW, srcH, 250, 444, 0.4);
+      }
+      return { hdDataUrl, backupDataUrl };
+    }
+
+    document.getElementById('bgUploadInput').addEventListener('change', async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+
+      const finishUpload = ({ hdDataUrl, backupDataUrl }) => {
+        state.bgData = hdDataUrl;
+        state.bgBackupData = backupDataUrl;
+        state.bgUrl = '';
+        state.bgId = 'bg_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
+        state.bgType = 'custom';
+        state.bgTier = 2;
+        updateStageBackgroundDOM();
+        syncBgUI();
+        showToast('Đã tải ảnh nền HD 9:16 thành công');
+      };
+
+      try {
+        if (typeof createImageBitmap === 'function') {
+          const bitmap = await createImageBitmap(file, { imageOrientation: 'from-image' });
+          const imgs = buildHdAndBackupImages(bitmap, bitmap.width, bitmap.height);
+          if (typeof bitmap.close === 'function') bitmap.close();
+          finishUpload(imgs);
+          e.target.value = '';
+          return;
+        }
+      } catch (err) {}
+
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          finishUpload(buildHdAndBackupImages(img, img.width, img.height));
+        };
+        img.onerror = () => showToast('Không thể đọc định dạng ảnh này');
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+      e.target.value = '';
+    });
+
+    function exportHighResPng() {
+      const out = document.createElement('canvas');
+      out.width = 1080;
+      out.height = 1920;
+      const outCtx = out.getContext('2d');
+      drawScene(outCtx, 1080, 1920, performance.now() / 1000, false, true);
+
+      try {
+        const link = document.createElement('a');
+        link.download = `cay-thong-3d-${(state.name || 'giang-sinh').toLowerCase().replace(/\s+/g, '-')}.png`;
+        link.href = out.toDataURL('image/png');
+        link.click();
+        showToast('Đã tải ảnh PNG (1080×1920)');
+      } catch (e) {
+        showToast('Không thể xuất PNG từ ảnh ngoài tên miền, hãy tải lại ảnh từ máy');
+      }
+    }
+
+    // =========================================================================
+    // 8. QUYỀN RIÊNG TƯ, HẸN GIỜ 25/12, DANH SÁCH & MODAL ĐỌC THIỆP
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function getCurrentYearXmasTimestamp() {
+      const now = new Date();
+      return new Date(now.getFullYear(), 11, 25, 0, 0, 0, 0).getTime();
+    }
+
+    function isGreetingTimeLocked(g) {
+      if (!g || g.unlockMode !== 'xmas25') return false;
+      const targetTs = Number(g.unlockAt) || getCurrentYearXmasTimestamp();
+      return Date.now() < targetTs;
+    }
+
+    function formatCountdownText(targetTs) {
+      const diff = Math.max(0, targetTs - Date.now());
+      if (diff <= 0) return 'Đã đến Giáng Sinh 25/12 — bạn có thể mở thiệp ngay!';
+      const days = Math.floor(diff / 86400000);
+      const hours = Math.floor((diff % 86400000) / 3600000);
+      const mins = Math.floor((diff % 3600000) / 60000);
+      const secs = Math.floor((diff % 60000) / 1000);
+      return `Còn ${days} ngày ${hours} giờ ${mins} phút ${secs} giây`;
+    }
+
+    function canReadGreeting(g) {
+      if (!isOwnerSession()) return false;
+      if (isGreetingTimeLocked(g)) return false;
+      return true;
+    }
+
+    function renderPrivacyBar() {
+      const bar = document.getElementById('privacyBar');
+      if (!bar) return;
+
+      if (isOwnerSession()) {
+        bar.className = 'privacy-bar owner';
+        bar.innerHTML = `
+          <div class="privacy-bar-left">
+            ${UNLOCK_SVG_SM}
+            <span>Chế độ Chủ cây — Bạn có thể đọc lời chúc</span>
+          </div>
+          <div class="privacy-bar-actions">
+            <button id="btnGuestPreview" type="button" class="btn btn-sm">Xem góc nhìn bạn bè</button>
+            <button id="btnLockOwnerSession" type="button" class="btn btn-sm">Khóa chủ cây</button>
+          </div>
+        `;
+        document.getElementById('btnGuestPreview').addEventListener('click', () => {
+          state.guestPreviewMode = true;
+          renderPrivacyBar();
+          renderWishesList();
+          showToast('Đang xem dưới góc nhìn bạn bè');
+        });
+        document.getElementById('btnLockOwnerSession').addEventListener('click', () => {
+          unmarkOwnedTree(state.treeId);
+          state.guestPreviewMode = false;
+          document.getElementById('passReminderBox').classList.add('hidden');
+          renderPrivacyBar();
+          renderWishesList();
+          showToast('Đã khóa chế độ Chủ cây trên thiết bị này');
+        });
+      } else if (hasOwnerRightsOnDevice() && state.guestPreviewMode) {
+        bar.className = 'privacy-bar guest-preview';
+        bar.innerHTML = `
+          <div class="privacy-bar-left">
+            ${LOCK_SVG_SM}
+            <span>Đang xem dưới góc nhìn bạn bè</span>
+          </div>
+          <div class="privacy-bar-actions">
+            <button id="btnExitGuestPreview" type="button" class="btn btn-sm btn-primary">Quay lại Chủ cây</button>
+          </div>
+        `;
+        document.getElementById('btnExitGuestPreview').addEventListener('click', () => {
+          state.guestPreviewMode = false;
+          renderPrivacyBar();
+          renderWishesList();
+        });
+      } else {
+        bar.className = 'privacy-bar visitor';
+        bar.innerHTML = `
+          <div class="privacy-bar-left">
+            ${LOCK_SVG_SM}
+            <span>Lời chúc riêng tư — Chỉ chủ cây mới đọc được</span>
+          </div>
+          <div class="privacy-bar-actions">
+            <button id="btnIAmOwner" type="button" class="btn btn-sm">Tôi là chủ cây</button>
+          </div>
+        `;
+        document.getElementById('btnIAmOwner').addEventListener('click', openOwnerLoginModal);
+      }
+    }
+
+    function renderOrnamentPicker() {
+      const picker = document.getElementById('ornamentPicker');
+      picker.innerHTML = '';
+      ORNAMENT_ITEMS.forEach(item => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'orn-btn' + (item.id === state.selectedOrnament ? ' active' : '');
+        btn.innerHTML = `${item.svg}<small>${item.label}</small>`;
+        btn.addEventListener('click', () => {
+          state.selectedOrnament = item.id;
+          picker.querySelectorAll('.orn-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+        });
+        picker.appendChild(btn);
+      });
+    }
+
+    function renderWishesList() {
+      const badge = document.getElementById('wishCountBadge');
+      const grid = document.getElementById('wishesListGrid');
+      if (badge) badge.textContent = `Đã nhận ${state.greetings.length} lời chúc`;
+      if (!grid) return;
+
+      grid.innerHTML = '';
+      if (state.greetings.length === 0) {
+        grid.innerHTML = '<div style="text-align:center;color:var(--text-muted);font-size:13px;padding:16px 8px;">Chưa có lời chúc nào. Hãy viết lời chúc đầu tiên treo lên cây nhé.</div>';
+        return;
+      }
+
+      const sentIds = getSentMsgIds();
+      const ownerMode = isOwnerSession();
+
+      state.greetings.forEach(g => {
+        const ornDef = ORNAMENT_ITEMS.find(o => o.id === g.ornament) || ORNAMENT_ITEMS[3];
+        const isMine = sentIds.includes(g.msgId);
+        const timeLocked = isGreetingTimeLocked(g);
+        const readable = canReadGreeting(g);
+
+        const xmasBadge = timeLocked ? '<span class="xmas-lock-badge">Mở 25/12</span>' : '';
+        const lockedLineText = ownerMode && timeLocked
+          ? 'Bị người gửi khóa chờ đến 25/12'
+          : 'Lời chúc riêng tư (chỉ chủ cây đọc được)';
+
+        const row = document.createElement('button');
+        row.type = 'button';
+        row.className = 'wish-item-row';
+        row.innerHTML = `
+          <div style="flex-shrink:0;display:flex;align-items:center;">${ornDef.svg}</div>
+          <div style="min-width:0;flex:1;">
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span style="font-size:13px;font-weight:700;color:#f8fafc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(g.sender || 'Bạn')}</span>
+              ${isMine ? '<span class="mine-badge">Bạn vừa gửi</span>' : ''}
+              ${xmasBadge}
+            </div>
+            ${readable
+              ? `<div style="font-size:12px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px;">${escapeHtml(g.message)}</div>`
+              : `<div class="locked-preview-line">${LOCK_SVG_SM}<span>${lockedLineText}</span></div>`
+            }
+          </div>
+        `;
+        row.addEventListener('click', () => openGreetingCardModal(g));
+        grid.appendChild(row);
+      });
+    }
+
+    const readCardModal = document.getElementById('readCardModal');
+    const ownerLoginModal = document.getElementById('ownerLoginModal');
+    const ownerLoginPassInput = document.getElementById('ownerLoginPassInput');
+    const ownerLoginError = document.getElementById('ownerLoginError');
+
+    function stopModalCountdown() {
+      if (modalCountdownTimer) {
+        clearInterval(modalCountdownTimer);
+        modalCountdownTimer = null;
+      }
+    }
+
+    function openGreetingCardModal(g) {
+      stopModalCountdown();
+      const ornDef = ORNAMENT_ITEMS.find(o => o.id === g.ornament) || ORNAMENT_ITEMS[3];
+      const timeLocked = isGreetingTimeLocked(g);
+      const readable = canReadGreeting(g);
+      const ownerMode = isOwnerSession();
+      const unlockBtn = document.getElementById('btnModalUnlockOwner');
+      const countdownBox = document.getElementById('modalCountdownBox');
+
+      document.getElementById('modalCardSvg').innerHTML = ornDef.svg;
+      document.getElementById('modalCardSender').textContent = `Từ: ${g.sender || 'Người bạn'}`;
+      document.getElementById('modalCardTime').textContent = g.timeText || '';
+
+      if (readable) {
+        document.getElementById('modalCardMessage').textContent = g.message;
+        countdownBox.classList.add('hidden');
+        unlockBtn.classList.add('hidden');
+      } else if (ownerMode && timeLocked) {
+        const targetTs = Number(g.unlockAt) || getCurrentYearXmasTimestamp();
+        document.getElementById('modalCardMessage').textContent =
+          'Người gửi muốn bạn chờ đến đúng Giáng Sinh 25/12 mới được mở thiệp này!';
+        countdownBox.textContent = formatCountdownText(targetTs);
+        countdownBox.classList.remove('hidden');
+        unlockBtn.classList.add('hidden');
+
+        modalCountdownTimer = setInterval(() => {
+          if (Date.now() >= targetTs) {
+            stopModalCountdown();
+            renderWishesList();
+            openGreetingCardModal(g);
+          } else {
+            countdownBox.textContent = formatCountdownText(targetTs);
+          }
+        }, 1000);
+      } else {
+        document.getElementById('modalCardMessage').textContent =
+          'Lời chúc riêng tư — Chỉ chủ cây mới đọc được.';
+        if (timeLocked) {
+          countdownBox.textContent = 'Người gửi hẹn mở vào ngày Giáng Sinh 25/12';
+          countdownBox.classList.remove('hidden');
+        } else {
+          countdownBox.classList.add('hidden');
+        }
+        unlockBtn.classList.toggle('hidden', hasOwnerRightsOnDevice());
+      }
+
+      readCardModal.classList.remove('hidden');
+    }
+
+    function closeReadCardModal() {
+      stopModalCountdown();
+      readCardModal.classList.add('hidden');
+    }
+
+    function openOwnerLoginModal() {
+      ownerLoginError.classList.add('hidden');
+      ownerLoginPassInput.value = '';
+      ownerLoginModal.classList.remove('hidden');
+      setTimeout(() => ownerLoginPassInput.focus(), 60);
+    }
+
+    function closeOwnerLoginModal() {
+      ownerLoginModal.classList.add('hidden');
+    }
+
+    document.getElementById('btnModalUnlockOwner').addEventListener('click', () => {
+      closeReadCardModal();
+      openOwnerLoginModal();
+    });
+
+    document.getElementById('btnCloseModalTop').addEventListener('click', closeReadCardModal);
+    document.getElementById('btnCloseModalBottom').addEventListener('click', closeReadCardModal);
+    readCardModal.addEventListener('click', (e) => {
+      if (e.target === readCardModal) closeReadCardModal();
+    });
+
+    document.getElementById('btnCloseOwnerLoginTop').addEventListener('click', closeOwnerLoginModal);
+    document.getElementById('btnCancelOwnerLogin').addEventListener('click', closeOwnerLoginModal);
+    ownerLoginModal.addEventListener('click', (e) => {
+      if (e.target === ownerLoginModal) closeOwnerLoginModal();
+    });
+
+    document.getElementById('ownerLoginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const entered = ownerLoginPassInput.value.trim();
+      if (!entered) return;
+
+      if (!state.ownerHash) {
+        ownerLoginError.textContent = 'Cây thông này chưa có dữ liệu mật khẩu xác thực.';
+        ownerLoginError.classList.remove('hidden');
+        return;
+      }
+
+      const computed = hashOwnerPassword(state.treeId, entered);
+      if (computed === state.ownerHash) {
+        markOwnedTree(state.treeId);
+        state.guestPreviewMode = false;
+        closeOwnerLoginModal();
+        renderPrivacyBar();
+        renderWishesList();
+        showToast('Đã mở khóa chế độ Chủ cây');
+      } else {
+        ownerLoginError.textContent = 'Mật khẩu không đúng. Vui lòng thử lại.';
+        ownerLoginError.classList.remove('hidden');
+      }
+    });
+
+    // =========================================================================
+    // 9. CHUYỂN ĐỔI GIỮA PHẦN 1 & PHẦN 2
+    // =========================================================================
+    const creatorView = document.getElementById('creatorView');
+    const sharedView = document.getElementById('sharedView');
+    const creatorPreviewMount = document.getElementById('creatorPreviewMount');
+    const sharedPreviewMount = document.getElementById('sharedPreviewMount');
+    const stageControlsBar = document.getElementById('stageControlsBar');
+    const sharedControlsMount = document.getElementById('sharedControlsMount');
+
+    function setActiveView(viewName) {
+      state.view = viewName;
+      stopRealtimeSync();
+
+      if (viewName === 'creator') {
+        creatorView.classList.remove('hidden');
+        sharedView.classList.add('hidden');
+        creatorPreviewMount.appendChild(storyStage);
+        creatorPreviewMount.parentElement.insertBefore(stageControlsBar, creatorPreviewMount.nextSibling);
+        document.getElementById('headerTitle').innerHTML = 'Cây Thông Noel 3D Bằng Chữ <span class="version-badge">v2.8</span>';
+        document.getElementById('headerSubtitle').textContent = 'Tạo cây thông 3D từ tên của bạn và nhận thiệp Giáng Sinh';
+        document.getElementById('btnCreateOwnTop').classList.add('hidden');
+        document.getElementById('passReminderBox').classList.add('hidden');
+      } else {
+        creatorView.classList.add('hidden');
+        sharedView.classList.remove('hidden');
+        sharedPreviewMount.appendChild(storyStage);
+        sharedControlsMount.appendChild(stageControlsBar);
+
+        const owner = state.name.trim() || 'Hoang Minh Nhat';
+        document.getElementById('headerTitle').innerHTML = `Cây thông của ${escapeHtml(owner)} <span class="version-badge">v2.8</span>`;
+        document.getElementById('headerSubtitle').textContent = 'Gửi lời chúc Giáng Sinh lên cây thông';
+        document.getElementById('sharedOwnerTitle').textContent = `Cây thông Giáng Sinh của ${owner}`;
+        document.getElementById('sharedGreetingText').textContent = state.welcomeMsg;
+        document.getElementById('btnCreateOwnTop').classList.remove('hidden');
+
+        if (state.justPublishedPass) {
+          document.getElementById('passReminderCode').textContent = state.justPublishedPass;
+          document.getElementById('passReminderBox').classList.remove('hidden');
+        } else {
+          document.getElementById('passReminderBox').classList.add('hidden');
+        }
+
+        renderPrivacyBar();
+        startRealtimeSync(state.treeId);
+      }
+
+      resizeCanvas();
+      updateStageBackgroundDOM();
+      renderWishesList();
+      updateMusicUI();
+    }
+
+    function getShareUrl() {
+      const base = window.location.href.split('?')[0].split('#')[0];
+      const lightCfg = {
+        name: state.name,
+        welcomeMsg: state.welcomeMsg,
+        mode: state.mode,
+        color: state.color,
+        fontSize: state.fontSize,
+        bgType: state.bgType,
+        bgId: state.bgType === 'custom' ? state.bgId : '',
+        overlay: state.overlay,
+        ytId: state.ytId,
+        oh: state.ownerHash
+      };
+      const encoded = encodeConfigToUrlParam(lightCfg);
+      return encoded
+        ? `${base}?id=${encodeURIComponent(state.treeId)}&c=${encoded}`
+        : `${base}?id=${encodeURIComponent(state.treeId)}`;
+    }
+
+    // =========================================================================
+    // 10. TIỆN ÍCH & GẮN SỰ KIỆN GIAO DIỆN
+    // =========================================================================
+    function copyTextSafe(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function syncBgUI() {
+      document.querySelectorAll('#bgOptions .opt-card').forEach(c => c.classList.remove('active'));
+      if (state.bgType === 'custom' && (state.bgData || state.bgUrl || state.bgBackupData)) {
+        document.getElementById('uploadCardBox').classList.add('active');
+        document.getElementById('uploadTitle').textContent = 'Đã chọn ảnh';
+        document.getElementById('uploadDesc').textContent = 'Chạm để đổi ảnh khác';
+        document.getElementById('btnRemoveUpload').classList.remove('hidden');
+      } else {
+        const target = document.querySelector(`#bgOptions .opt-card[data-bg="${state.bgType}"]`);
+        if (target) target.classList.add('active');
+        document.getElementById('uploadTitle').textContent = 'Tải ảnh từ máy';
+        document.getElementById('uploadDesc').textContent = 'Chọn ảnh từ thiết bị';
+        document.getElementById('btnRemoveUpload').classList.add('hidden');
+      }
+    }
+
+    const nameInput = document.getElementById('nameInput');
+    const greetingInput = document.getElementById('greetingInput');
+    const ownerPassInput = document.getElementById('ownerPassInput');
+
+    nameInput.addEventListener('input', () => { state.name = nameInput.value; });
+    document.getElementById('btnClearName').addEventListener('click', () => {
+      nameInput.value = '';
+      state.name = '';
+      nameInput.focus();
+    });
+    document.querySelectorAll('.pill[data-name]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        nameInput.value = btn.dataset.name;
+        state.name = btn.dataset.name;
+      });
+    });
+
+    greetingInput.addEventListener('input', () => { state.welcomeMsg = greetingInput.value; });
+
+    ownerPassInput.addEventListener('input', () => { state.ownerPass = ownerPassInput.value; });
+    document.getElementById('btnGenOwnerPass').addEventListener('click', () => {
+      state.ownerPass = generateRandomPin();
+      ownerPassInput.value = state.ownerPass;
+    });
+
+    document.getElementById('btnCopyOwnerPass').addEventListener('click', () => {
+      if (state.justPublishedPass) {
+        copyTextSafe(state.justPublishedPass);
+        showToast('Đã sao chép mật khẩu chủ cây');
+      }
+    });
+
+    document.getElementById('btnHidePassReminder').addEventListener('click', () => {
+      state.justPublishedPass = '';
+      document.getElementById('passReminderBox').classList.add('hidden');
+    });
+
+    document.querySelectorAll('#modeOptions .opt-card').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#modeOptions .opt-card').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.mode = btn.dataset.mode;
+      });
+    });
+
+    const customColorWrap = document.getElementById('customColorWrap');
+    const customColorInput = document.getElementById('customColorInput');
+
+    document.querySelectorAll('#colorOptions .color-dot').forEach(dot => {
+      dot.addEventListener('click', () => {
+        document.querySelectorAll('#colorOptions .color-dot').forEach(d => d.classList.remove('active'));
+        customColorWrap.classList.remove('active');
+        dot.classList.add('active');
+        state.color = dot.dataset.hex;
+        customColorInput.value = dot.dataset.hex;
+      });
+    });
+
+    customColorInput.addEventListener('input', () => {
+      document.querySelectorAll('#colorOptions .color-dot').forEach(d => d.classList.remove('active'));
+      customColorWrap.classList.add('active');
+      state.color = customColorInput.value;
+    });
+
+    const fontSizeSlider = document.getElementById('fontSizeSlider');
+    fontSizeSlider.addEventListener('input', () => {
+      state.fontSize = Number(fontSizeSlider.value);
+      document.getElementById('fontSizeLabel').textContent = state.fontSize + 'px';
+    });
+
+    const dimSlider = document.getElementById('dimSlider');
+    dimSlider.addEventListener('input', () => {
+      state.overlay = Number(dimSlider.value);
+      document.getElementById('dimLabel').textContent = state.overlay + '%';
+      updateStageBackgroundDOM();
+    });
+
+    document.querySelectorAll('#bgOptions .opt-card[data-bg]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.bgType = btn.dataset.bg;
+        syncBgUI();
+        updateStageBackgroundDOM();
+      });
+    });
+
+    document.getElementById('btnRemoveUpload').addEventListener('click', () => {
+      state.bgData = '';
+      state.bgBackupData = '';
+      state.bgUrl = '';
+      state.bgId = '';
+      state.bgTier = 0;
+      bgImageObj = null;
+      state.bgType = 'park';
+      syncBgUI();
+      updateStageBackgroundDOM();
+      showToast('Đã xóa ảnh tải lên');
+    });
+
+    // Chọn thời điểm mở thiệp ở Phần 2 (Đọc ngay / Chờ đến 25/12)
+    document.querySelectorAll('#wishUnlockOptions .opt-card').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#wishUnlockOptions .opt-card').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.selectedUnlockMode = btn.dataset.unlock === 'xmas25' ? 'xmas25' : 'now';
+      });
+    });
+
+    // Sự kiện điều khiển nhạc nền
+    document.getElementById('btnApplyYt').addEventListener('click', () => {
+      const id = extractYouTubeId(document.getElementById('ytUrlInput').value);
+      if (!id) {
+        setMusicStatus('Link YouTube không hợp lệ. Vui lòng dán link chứa mã video 11 ký tự.', true);
+        return;
+      }
+      localAudio.pause();
+      state.musicSource = 'youtube';
+      state.ytId = id;
+      state.musicEnabled = true;
+      createOrUpdateYouTubePlayer(id);
+      updateMusicUI();
+      showToast('Đã đổi nhạc YouTube');
+    });
+
+    document.getElementById('btnResetYt').addEventListener('click', () => {
+      localAudio.pause();
+      state.musicSource = 'youtube';
+      state.ytId = DEFAULT_YT_ID;
+      state.musicEnabled = true;
+      document.getElementById('ytUrlInput').value = `https://www.youtube.com/watch?v=${DEFAULT_YT_ID}`;
+      createOrUpdateYouTubePlayer(DEFAULT_YT_ID);
+      updateMusicUI();
+      showToast('Đã đặt lại bài Chẳng Giống Giáng Sinh');
+    });
+
+    document.getElementById('mp3UploadInput').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      if (ytPlayer && typeof ytPlayer.pauseVideo === 'function') {
+        try { ytPlayer.pauseVideo(); } catch (err) {}
+      }
+      ytIsPlaying = false;
+      const objUrl = URL.createObjectURL(file);
+      localAudio.src = objUrl;
+      localAudio.volume = state.musicVolume / 100;
+      state.musicSource = 'mp3';
+      state.musicEnabled = true;
+      localAudio.play().then(() => {
+        setMusicStatus(`Đang phát file cục bộ: ${file.name}`, false);
+        updateMusicUI();
+      }).catch(() => {
+        setMusicStatus(`Đã nạp file: ${file.name}. Bấm Bật nhạc để phát.`, false);
+        updateMusicUI();
+      });
+      e.target.value = '';
+    });
+
+    document.getElementById('btnMusicToggleCreator').addEventListener('click', toggleMusicPlayback);
+    document.getElementById('btnMusicToggleShared').addEventListener('click', toggleMusicPlayback);
+    document.getElementById('btnStageMusic').addEventListener('click', toggleMusicPlayback);
+
+    document.getElementById('volumeSliderCreator').addEventListener('input', (e) => setMusicVolume(e.target.value));
+    document.getElementById('volumeSliderShared').addEventListener('input', (e) => setMusicVolume(e.target.value));
+
+    function toggleYtDock() {
+      state.ytDockExpanded = !state.ytDockExpanded;
+      updateMusicUI();
+    }
+
+    document.getElementById('btnToggleYtDockCreator').addEventListener('click', toggleYtDock);
+    document.getElementById('btnToggleYtDockShared').addEventListener('click', toggleYtDock);
+    document.getElementById('btnCloseYtDock').addEventListener('click', () => {
+      state.ytDockExpanded = false;
+      updateMusicUI();
+    });
+
+    document.getElementById('autoplayUnlockPill').addEventListener('click', () => {
+      attemptUnlockPlayback();
+      updateMusicUI();
+    });
+
+    const btnToggleSpin = document.getElementById('btnToggleSpin');
+    btnToggleSpin.addEventListener('click', () => {
+      state.autoSpin = !state.autoSpin;
+      btnToggleSpin.textContent = state.autoSpin ? 'Tự xoay' : 'Dừng xoay';
+      btnToggleSpin.classList.toggle('active-toggle', state.autoSpin);
+    });
+
+    document.getElementById('btnResetAngle').addEventListener('click', () => {
+      state.rotY = 0;
+      state.velY = 0;
+    });
+
+    // Xuất bản cây & lấy link chia sẻ (?id=...&c=...)
+    document.getElementById('btnPublishTree').addEventListener('click', async () => {
+      const btn = document.getElementById('btnPublishTree');
+      const txt = document.getElementById('btnPublishText');
+
+      const cleanPass = (ownerPassInput.value || '').trim();
+      if (cleanPass.length < 2) {
+        showToast('Vui lòng nhập mật khẩu chủ cây (từ 2 ký tự trở lên)');
+        ownerPassInput.focus();
+        return;
+      }
+
+      btn.disabled = true;
+      txt.textContent = 'Đang tạo cây...';
+
+      if (!state.treeId) {
+        state.treeId = Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+      }
+      state.ownerPass = cleanPass;
+      state.ownerHash = hashOwnerPassword(state.treeId, cleanPass);
+      state.justPublishedPass = cleanPass;
+      state.guestPreviewMode = false;
+      markOwnedTree(state.treeId);
+
+      const hasCustomBg = state.bgType === 'custom' && Boolean(state.bgData);
+      if (hasCustomBg && !state.bgId) {
+        state.bgId = 'bg_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
+      }
+
+      // 1. Gửi cấu hình nhẹ
+      const cfgPayload = {
+        name: state.name,
+        welcomeMsg: state.welcomeMsg,
+        mode: state.mode,
+        color: state.color,
+        fontSize: state.fontSize,
+        bgType: state.bgType,
+        bgId: hasCustomBg ? state.bgId : '',
+        overlay: state.overlay,
+        ytId: state.ytId,
+        oh: state.ownerHash
+      };
+      await publishNtfy(state.treeId, { type: 'config', config: cfgPayload }, 2);
+
+      // 2. Upload ảnh nền HD 1 request + bản sao lưu chia gói tuần tự (~3200 ký tự, 220ms)
+      let bgNotice = '';
+      if (hasCustomBg) {
+        txt.textContent = 'Đang tải ảnh nền HD...';
+        const hdOk = await uploadHdBackgroundAttachment(state.treeId, state.bgId, state.bgData);
+
+        if (state.bgBackupData) {
+          const chunkSize = 3200;
+          const totalChunks = Math.ceil(state.bgBackupData.length / chunkSize);
+          let backupOkCount = 0;
+          for (let i = 0; i < totalChunks; i++) {
+            txt.textContent = `Đang sao lưu ảnh (${i + 1}/${totalChunks})...`;
+            const chunkData = state.bgBackupData.slice(i * chunkSize, (i + 1) * chunkSize);
+            const ok = await publishNtfy(state.treeId, {
+              type: 'bg_chunk',
+              bgId: state.bgId,
+              i,
+              n: totalChunks,
+              d: chunkData
+            }, 2);
+            if (ok) backupOkCount++;
+            if (i + 1 < totalChunks) await new Promise(r => setTimeout(r, 220));
+          }
+          if (!hdOk && backupOkCount < totalChunks) {
+            bgNotice = ' (ảnh nền có thể mất vài giây để đồng bộ)';
+          }
+        }
+      }
+
+      saveLocalTreeCache();
+
+      const shareUrl = getShareUrl();
+      try { window.history.replaceState({}, '', shareUrl); } catch (e) {}
+      copyTextSafe(shareUrl);
+
+      btn.disabled = false;
+      txt.textContent = 'Tạo cây và lấy link chia sẻ';
+      setActiveView('shared');
+      showToast('Đã tạo cây và sao chép link chia sẻ' + bgNotice);
+    });
+
+    // Gửi lời chúc lên cây thông
+    document.getElementById('inlineWishForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const senderInput = document.getElementById('senderNameInput');
+      const msgInput = document.getElementById('wishMessageInput');
+      const submitBtn = document.getElementById('btnSubmitWish');
+
+      const sender = senderInput.value.trim();
+      const message = msgInput.value.trim();
+      if (!sender || !message) return;
+
+      submitBtn.disabled = true;
+      const unlockMode = state.selectedUnlockMode === 'xmas25' ? 'xmas25' : 'now';
+      const unlockAt = unlockMode === 'xmas25' ? getCurrentYearXmasTimestamp() : 0;
+
+      const newGreeting = {
+        msgId: 'm_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6),
+        ts: Date.now(),
+        ornament: state.selectedOrnament,
+        unlockMode,
+        unlockAt,
+        sender,
+        message,
+        timeText: new Date().toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' })
+      };
+
+      markSentMsg(newGreeting.msgId);
+      state.greetings = mergeGreetings(state.greetings, [newGreeting]);
+      saveLocalTreeCache();
+      renderWishesList();
+      msgInput.value = '';
+
+      // Tự động xoay cây về đúng mặt chứa vật vừa treo
+      const newIdx = state.greetings.findIndex(g => g.msgId === newGreeting.msgId);
+      if (newIdx >= 0) {
+        const angleDeg = ((newIdx * 2.39996) * 180) / Math.PI;
+        state.rotY = (360 - (angleDeg % 360)) % 360;
+        state.velY = 0;
+      }
+
+      await publishNtfy(state.treeId, { type: 'greeting', greeting: newGreeting }, 2);
+      submitBtn.disabled = false;
+      const ornLabel = (ORNAMENT_ITEMS.find(o => o.id === newGreeting.ornament) || ORNAMENT_ITEMS[3]).label;
+      showToast(
+        unlockMode === 'xmas25'
+          ? `Đã treo ${ornLabel} (chờ đến 25/12) lên cây thông`
+          : `Đã treo ${ornLabel} lên cây thông`
+      );
+    });
+
+    document.getElementById('btnCopyShareLink').addEventListener('click', () => {
+      copyTextSafe(getShareUrl());
+      showToast('Đã sao chép link mời bạn bè');
+    });
+
+    document.getElementById('btnRefreshWishes').addEventListener('click', () => {
+      pollNtfyTree(state.treeId, false);
+    });
+
+    document.getElementById('btnDownloadCreatorPng').addEventListener('click', exportHighResPng);
+
+    function resetToCreator() {
+      stopRealtimeSync();
+      state.treeId = '';
+      state.greetings = [];
+      state.ownerHash = '';
+      state.justPublishedPass = '';
+      state.guestPreviewMode = false;
+      state.ownerPass = generateRandomPin();
+      ownerPassInput.value = state.ownerPass;
+      try { window.history.replaceState({}, '', window.location.href.split('?')[0]); } catch (e) {}
+      setActiveView('creator');
+    }
+
+    document.getElementById('btnCreateOwnTop').addEventListener('click', resetToCreator);
+    document.getElementById('btnCreateOwnBottom').addEventListener('click', resetToCreator);
+
+    window.addEventListener('resize', resizeCanvas);
+
+    // =========================================================================
+    // 11. KHỞI CHẠY ỨNG DỤNG
+    // =========================================================================
+    async function init() {
+      state.ownerPass = generateRandomPin();
+      ownerPassInput.value = state.ownerPass;
+
+      renderOrnamentPicker();
+      startRenderLoop();
+
+      if (window.location.protocol === 'file:') {
+        setMusicStatus(
+          'Lưu ý: Mở trực tiếp từ ổ cứng (file://) có thể bị YouTube chặn phát (Error 153). Hãy đưa lên GitHub Pages (https://...) hoặc chọn file MP3 từ máy.',
+          true
+        );
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      const idParam = params.get('id');
+      const cParam = params.get('c');
+
+      if (idParam) {
+        state.treeId = idParam;
+
+        // 1. Nạp cấu hình tức thì từ tham số &c= trong URL
+        const urlCfg = decodeConfigFromUrlParam(cParam);
+        if (urlCfg) applyTreeConfig(urlCfg);
+
+        // 2. Nạp thêm từ bộ nhớ tạm nếu có
+        const cached = loadLocalTreeCache(idParam);
+        if (cached) {
+          if (cached.config) applyTreeConfig(cached.config);
+          if (Array.isArray(cached.greetings)) state.greetings = cached.greetings;
+        }
+
+        setActiveView('shared');
+        loadYouTubeIframeAPI();
+        await pollNtfyTree(idParam, true);
+      } else {
+        setActiveView('creator');
+        loadYouTubeIframeAPI();
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
